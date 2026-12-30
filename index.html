@@ -1,0 +1,2740 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-palette="wine">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>اختبار OOP2 التفاعلي | بنك أسئلة البرمجة الشيئية 2</title>
+<meta name="description" content="اختبار تفاعلي لبنك أسئلة OOP2 (CS311) — 80 سؤال اختيار من متعدد في C# Windows Forms GUI، محاضرات 1–8، مع تصحيح فوري ونتيجة تفصيلية." />
+<meta name="theme-color" content="#0f172a" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+/* ===== OOP2 Quiz — styles ===== */
+:root{
+  --bg:#f4f6fb;
+  --bg-2:#eaeefb;
+  --surface:#ffffff;
+  --surface-2:#f8fafc;
+  --ink:#0f172a;
+  --ink-2:#334155;
+  --muted:#64748b;
+  --line:#e2e8f0;
+  --brand:#4f46e5;
+  --brand-2:#0ea5e9;
+  --brand-soft:#eef2ff;
+  --ok:#15803d;
+  --ok-soft:#dcfce7;
+  --bad:#b91c1c;
+  --bad-soft:#fee2e2;
+  --warn:#b45309;
+  --warn-soft:#fef3c7;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 12px 30px -12px rgba(15,23,42,.18);
+  --shadow-lg:0 24px 60px -24px rgba(15,23,42,.35);
+  --r:18px;
+  --r-sm:12px;
+  --font-ar:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  --font-en:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+[data-theme="dark"]{
+  --bg:#080c18;
+  --bg-2:#0d1428;
+  --surface:#111a2e;
+  --surface-2:#0e1626;
+  --ink:#e9eefb;
+  --ink-2:#cbd5e1;
+  --muted:#93a1b8;
+  --line:#22304d;
+  --brand:#7c8cff;
+  --brand-2:#38bdf8;
+  --brand-soft:#1a2544;
+  --ok:#4ade80;
+  --ok-soft:#123024;
+  --bad:#f87171;
+  --bad-soft:#33161a;
+  --warn:#fbbf24;
+  --warn-soft:#33280f;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 16px 40px -16px rgba(0,0,0,.7);
+  --shadow-lg:0 30px 70px -30px rgba(0,0,0,.9);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:var(--font-ar);
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.6;
+  min-height:100vh;
+  overflow-x:hidden;
+  transition:background .3s ease,color .3s ease;
+}
+h1,h2,h3,p{margin:0}
+button{font-family:inherit;color:inherit}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* background decoration */
+.bg-orbs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg-orbs span{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5}
+.bg-orbs span:nth-child(1){width:420px;height:420px;background:radial-gradient(circle,#6366f1,transparent 65%);top:-160px;inset-inline-end:-120px}
+.bg-orbs span:nth-child(2){width:380px;height:380px;background:radial-gradient(circle,#0ea5e9,transparent 65%);bottom:-140px;inset-inline-start:-140px;opacity:.35}
+.bg-orbs span:nth-child(3){width:260px;height:260px;background:radial-gradient(circle,#a855f7,transparent 65%);top:45%;inset-inline-start:55%;opacity:.22}
+
+/* top bar */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px clamp(14px,4vw,40px);
+  backdrop-filter:blur(14px);
+  background:color-mix(in srgb,var(--bg) 78%,transparent);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.brand-mark{
+  width:44px;height:44px;border-radius:14px;flex:none;
+  display:grid;place-items:center;font-family:var(--font-en);font-weight:800;font-size:19px;
+  color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  box-shadow:0 8px 20px -8px rgba(79,70,229,.8);
+}
+.brand-mark sub{font-size:10px;vertical-align:sub}
+.brand-text{display:flex;flex-direction:column;line-height:1.25}
+.brand-text strong{font-size:15px}
+.brand-text small{color:var(--muted);font-size:11.5px;font-family:var(--font-en);direction:ltr;text-align:start}
+.icon-btn{
+  width:42px;height:42px;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface);display:grid;place-items:center;cursor:pointer;
+  transition:transform .18s ease,background .2s ease,border-color .2s ease;
+}
+.icon-btn:hover{transform:translateY(-1px);border-color:var(--brand)}
+.icon-btn:active{transform:scale(.96)}
+
+main{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:clamp(18px,4vw,40px) clamp(14px,4vw,32px) 40px}
+
+/* screens */
+.screen{display:none;animation:rise .45s cubic-bezier(.22,1,.36,1)}
+.screen.is-active{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .screen{animation:none}
+  *{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+
+/* hero */
+.hero{text-align:center;padding:clamp(8px,3vw,24px) 0 8px}
+.pill{
+  display:inline-block;font-family:var(--font-en);direction:ltr;font-size:12px;font-weight:600;
+  letter-spacing:.02em;color:var(--brand);background:var(--brand-soft);
+  border:1px solid color-mix(in srgb,var(--brand) 25%,transparent);
+  padding:6px 14px;border-radius:999px;
+}
+.hero h1{font-size:clamp(28px,6vw,46px);line-height:1.25;margin:16px 0 10px;font-weight:800;letter-spacing:-.01em}
+.grad{background:linear-gradient(120deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--ink-2);font-size:clamp(14px,2.4vw,16.5px);max-width:620px;margin:0 auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
+.chip{
+  font-size:13px;padding:7px 13px;border-radius:999px;background:var(--surface);
+  border:1px solid var(--line);box-shadow:var(--shadow);color:var(--ink-2)
+}
+.chip b{color:var(--ink);font-family:var(--font-en)}
+.chip-ok{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 30%,transparent);color:var(--ok);font-weight:600}
+
+/* cards */
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:clamp(16px,3vw,24px);box-shadow:var(--shadow);
+}
+.card-title{font-size:16px;font-weight:700;margin-bottom:12px}
+.card-title.mt{margin-top:22px}
+.grid-2{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:20px}
+@media (max-width:820px){.grid-2{grid-template-columns:1fr}}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+
+/* mode cards */
+.mode-list{display:flex;flex-direction:column;gap:10px}
+.mode{
+  display:flex;align-items:center;gap:12px;text-align:start;cursor:pointer;
+  background:var(--surface-2);border:1.5px solid var(--line);border-radius:var(--r-sm);
+  padding:13px 14px;transition:border-color .2s,background .2s,transform .15s;
+}
+.mode:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--brand) 45%,var(--line))}
+.mode.is-selected{border-color:var(--brand);background:var(--brand-soft)}
+.mode-icon{font-size:20px;line-height:1}
+.mode-body{display:flex;flex-direction:column;gap:2px;flex:1}
+.mode-body strong{font-size:14.5px}
+.mode-body small{color:var(--muted);font-size:12.5px}
+.tick{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none;position:relative}
+.mode.is-selected .tick{border-color:var(--brand);background:var(--brand)}
+.mode.is-selected .tick::after{content:"";position:absolute;inset:0;margin:auto;width:8px;height:8px;border-radius:50%;background:#fff}
+
+/* switches */
+.switch{display:flex;align-items:center;gap:10px;padding:9px 0;cursor:pointer;user-select:none}
+.switch input{position:absolute;opacity:0;width:0;height:0}
+.switch-ui{width:44px;height:26px;border-radius:999px;background:var(--line);position:relative;transition:background .2s;flex:none}
+.switch-ui::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.switch input:checked + .switch-ui{background:var(--brand)}
+.switch input:checked + .switch-ui::after{transform:translateX(-18px)}
+html[dir="ltr"] .switch input:checked + .switch-ui::after{transform:translateX(18px)}
+.switch input:focus-visible + .switch-ui{outline:2px solid var(--brand-2);outline-offset:2px}
+.switch-label{font-size:14px}
+
+/* lecture picker */
+.lectures{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.lec{
+  font-size:13px;padding:8px 12px;border-radius:11px;cursor:pointer;
+  border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink-2);
+  transition:all .18s ease;
+}
+.lec:hover{border-color:var(--brand)}
+.lec[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.lecture-actions{display:flex;align-items:center;gap:8px;font-size:13px}
+.link-btn{background:none;border:0;color:var(--brand);cursor:pointer;padding:2px;font-size:13px;font-weight:600}
+.link-btn:hover{text-decoration:underline}
+.dot{color:var(--muted)}
+
+/* buttons */
+.btn{
+  border-radius:12px;border:1.5px solid transparent;padding:11px 18px;font-size:14.5px;font-weight:600;
+  cursor:pointer;transition:transform .15s ease,box-shadow .2s ease,background .2s ease,border-color .2s;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 10px 24px -12px rgba(79,70,229,.9)}
+.btn-primary:hover{box-shadow:0 14px 30px -12px rgba(79,70,229,1)}
+.btn-primary:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+.btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink-2)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+.btn-lg{padding:14px 34px;font-size:16px;border-radius:14px}
+.btn-sm{padding:8px 12px;font-size:13px;border-radius:10px}
+.btn-block{width:100%}
+.start-actions{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:24px}
+
+/* resume */
+.resume-card{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  background:linear-gradient(135deg,var(--brand-soft),var(--surface));
+  border:1.5px solid color-mix(in srgb,var(--brand) 30%,transparent);
+  border-radius:var(--r);padding:16px 18px;margin-top:20px;
+}
+.resume-card strong{font-size:14.5px}
+.resume-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ===== quiz ===== */
+.quiz-head{position:sticky;top:70px;z-index:10;padding:10px 0 12px;background:linear-gradient(var(--bg) 65%,transparent)}
+.quiz-head-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.quiz-meta{display:flex;align-items:center;gap:10px}
+.counter{font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.timer{
+  font-family:var(--font-en);font-size:14px;font-weight:700;direction:ltr;
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px;
+  box-shadow:var(--shadow);font-variant-numeric:tabular-nums;
+}
+.timer.is-warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 40%,var(--line));background:var(--warn-soft)}
+.timer.is-danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,var(--line));background:var(--bad-soft);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.55}}
+.progress{height:8px;border-radius:999px;background:var(--line);overflow:hidden}
+.progress-fill{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--brand),var(--brand-2));transition:width .35s cubic-bezier(.22,1,.36,1)}
+
+.q-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:clamp(16px,3.4vw,28px);box-shadow:var(--shadow-lg);
+  animation:cardIn .35s cubic-bezier(.22,1,.36,1);
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px) scale(.995)}to{opacity:1;transform:none}}
+.q-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.q-lecture{
+  font-size:12px;font-weight:600;color:var(--brand);background:var(--brand-soft);
+  border-radius:999px;padding:5px 11px;max-width:75%;
+}
+.flag-btn{
+  display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:6px 11px;border-radius:999px;
+  border:1.5px solid var(--line);background:var(--surface-2);color:var(--muted);cursor:pointer;transition:all .18s;
+}
+.flag-btn:hover{border-color:var(--warn);color:var(--warn)}
+.flag-btn[aria-pressed="true"]{background:var(--warn-soft);border-color:var(--warn);color:var(--warn);font-weight:600}
+.q-text{
+  font-family:var(--font-en);font-size:clamp(16px,2.6vw,20px);font-weight:600;line-height:1.5;
+  text-align:left;color:var(--ink);margin-bottom:18px;
+}
+.options{display:flex;flex-direction:column;gap:10px}
+.opt{
+  display:flex;align-items:center;gap:12px;text-align:start;width:100%;cursor:pointer;direction:ltr;
+  background:var(--surface-2);border:1.5px solid var(--line);border-radius:14px;
+  padding:13px 14px;transition:border-color .18s,background .18s,transform .12s;
+  font-family:var(--font-en);font-size:15px;
+}
+.opt:hover:not(:disabled){border-color:var(--brand);transform:translateX(-2px)}
+.opt:disabled{cursor:default}
+.opt-key{
+  width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;
+  font-weight:700;font-size:13.5px;background:var(--surface);border:1.5px solid var(--line);color:var(--ink-2);
+}
+.opt-text{flex:1;direction:ltr;text-align:left;color:var(--ink);line-height:1.45;word-break:break-word}
+.opt.is-picked{border-color:var(--brand);background:var(--brand-soft)}
+.opt.is-picked .opt-key{background:var(--brand);border-color:var(--brand);color:#fff}
+.opt.is-correct{border-color:var(--ok);background:var(--ok-soft)}
+.opt.is-correct .opt-key{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.is-wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.is-wrong .opt-key{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt-mark{margin-inline-start:auto;font-weight:700;font-size:16px}
+.opt.is-correct .opt-mark{color:var(--ok)}
+.opt.is-wrong .opt-mark{color:var(--bad)}
+
+.feedback{
+  margin-top:16px;padding:12px 14px;border-radius:12px;font-size:13.5px;font-weight:600;
+  display:flex;align-items:center;gap:8px;
+}
+.feedback.ok{background:var(--ok-soft);color:var(--ok)}
+.feedback.bad{background:var(--bad-soft);color:var(--bad)}
+.feedback-icon{font-size:16px}
+
+.quiz-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}
+.foot-mid{flex:1;text-align:center}
+.answered-note{font-size:12.5px;color:var(--muted)}
+@media (max-width:520px){
+  .quiz-foot{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:10px 0;margin-top:12px}
+  .answered-note{display:none}
+  .quiz-foot .btn{flex:1}
+}
+
+/* ===== result ===== */
+.result-hero{display:flex;align-items:center;gap:clamp(18px,4vw,40px);flex-wrap:wrap;justify-content:center;margin-bottom:22px}
+.ring{position:relative;flex:none}
+.ring-bg{stroke:var(--line)}
+.ring-fg{
+  stroke:url(#ringGrad);
+  stroke-dasharray:327;stroke-dashoffset:327;
+  transform:rotate(-90deg);transform-origin:60px 60px;
+  transition:stroke-dashoffset 1.1s cubic-bezier(.22,1,.36,1);
+}
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.ring-center strong{font-family:var(--font-en);font-size:30px;font-weight:800;line-height:1}
+.ring-center small{font-family:var(--font-en);font-size:12px;color:var(--muted);direction:ltr}
+.result-copy{flex:1;min-width:250px}
+.result-copy h1{font-size:clamp(22px,4vw,30px);font-weight:800}
+.verdict{color:var(--ink-2);margin:6px 0 16px;font-size:15px}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+@media (max-width:480px){.stat-grid{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;box-shadow:var(--shadow)}
+.stat b{display:block;font-family:var(--font-en);font-size:19px;line-height:1.3}
+.stat span{font-size:11.5px;color:var(--muted)}
+.stat.ok b{color:var(--ok)} .stat.bad b{color:var(--bad)} .stat.skip b{color:var(--warn)}
+.result-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+.breakdown{display:flex;flex-direction:column;gap:10px}
+.bd-row{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center}
+.bd-row .bd-name{font-size:13px;color:var(--ink-2)}
+.bd-row .bd-score{font-family:var(--font-en);font-size:12.5px;color:var(--muted)}
+.bd-bar{grid-column:1/-1;height:7px;border-radius:999px;background:var(--line);overflow:hidden;position:relative}
+.bd-bar span{position:absolute;inset-block:0;inset-inline-start:0;width:0;border-radius:999px;background:linear-gradient(90deg,var(--brand),var(--brand-2));transition:width .9s cubic-bezier(.22,1,.36,1)}
+
+.review-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filter{
+  font-size:12.5px;padding:6px 12px;border-radius:999px;cursor:pointer;
+  border:1.5px solid var(--line);background:var(--surface-2);color:var(--muted);transition:all .18s;
+}
+.filter.is-active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.review-list{display:flex;flex-direction:column;gap:12px}
+.rev-item{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--surface-2)}
+.rev-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.rev-num{font-family:var(--font-en);font-size:12px;font-weight:700;color:var(--muted)}
+.rev-badge{font-size:11px;padding:3px 9px;border-radius:999px;font-weight:700}
+.rev-badge.ok{background:var(--ok-soft);color:var(--ok)}
+.rev-badge.bad{background:var(--bad-soft);color:var(--bad)}
+.rev-badge.skip{background:var(--warn-soft);color:var(--warn)}
+.rev-q{font-family:var(--font-en);font-size:14.5px;font-weight:600;direction:ltr;text-align:left;margin-bottom:10px;line-height:1.45}
+.rev-opts{display:flex;flex-direction:column;gap:6px}
+.rev-opt{font-family:var(--font-en);font-size:13.5px;direction:ltr;text-align:left;padding:7px 10px;border-radius:9px;color:var(--ink-2);display:flex;gap:8px}
+.rev-opt b{font-weight:700;color:var(--muted);flex:none}
+.rev-opt.correct{background:var(--ok-soft);color:var(--ok);font-weight:600}
+.rev-opt.chosen-wrong{background:var(--bad-soft);color:var(--bad);font-weight:600}
+.rev-empty{text-align:center;color:var(--muted);padding:24px;font-size:14px}
+
+/* palette */
+.drawer{position:fixed;inset:0;z-index:50;background:rgba(8,12,24,.55);backdrop-filter:blur(3px);display:flex;justify-content:flex-start;animation:fade .2s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.drawer-panel{
+  width:min(380px,92vw);height:100%;background:var(--surface);padding:18px;
+  display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow-lg);
+  animation:slideIn .28s cubic-bezier(.22,1,.36,1);
+}
+@keyframes slideIn{from{transform:translateX(24px);opacity:.6}to{transform:none;opacity:1}}
+.drawer-head{display:flex;align-items:center;justify-content:space-between}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.lg{width:11px;height:11px;border-radius:4px;display:inline-block}
+.lg-cur{background:var(--brand)}
+.lg-ans{background:var(--ok)}
+.lg-flag{background:var(--warn)}
+.lg-empty{background:var(--line)}
+.palette-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;overflow:auto;flex:1;align-content:start;padding:2px}
+.pal{
+  aspect-ratio:1;border-radius:10px;border:1.5px solid var(--line);background:var(--surface-2);
+  font-family:var(--font-en);font-size:12.5px;font-weight:600;color:var(--ink-2);cursor:pointer;
+  display:grid;place-items:center;transition:all .15s;
+}
+.pal:hover{border-color:var(--brand)}
+.pal.answered{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 40%,transparent);color:var(--ok)}
+.pal.flagged{border-color:var(--warn);box-shadow:inset 0 0 0 2px var(--warn-soft)}
+.pal.current{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* confirm */
+.confirm{position:fixed;inset:0;z-index:60;background:rgba(8,12,24,.6);display:grid;place-items:center;padding:20px;animation:fade .18s}
+.confirm-panel{background:var(--surface);border-radius:var(--r);padding:22px;max-width:400px;width:100%;box-shadow:var(--shadow-lg);text-align:center}
+.confirm-panel h3{font-size:18px;margin-bottom:6px}
+.confirm-actions{display:flex;gap:8px;justify-content:center;margin-top:18px}
+
+/* footer */
+.site-foot{position:relative;z-index:1;text-align:center;padding:26px 18px 34px;color:var(--muted);font-size:12px}
+
+/* toast */
+.toast{
+  position:fixed;bottom:22px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;z-index:70;
+  background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;
+  box-shadow:var(--shadow-lg);animation:toastIn .3s cubic-bezier(.22,1,.36,1);
+}
+@keyframes toastIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ===== additions: explanations, history, flashcards, share ===== */
+.alt-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.mt-card{margin-top:16px}
+.mini-history{display:flex;flex-direction:column;gap:8px}
+.hist-row{display:flex;align-items:center;gap:10px;font-size:13px;padding:9px 12px;border-radius:11px;background:var(--surface-2);border:1px solid var(--line)}
+.hist-pct{font-family:var(--font-en);font-weight:800;font-size:15px;color:var(--brand);min-width:46px}
+.hist-meta{color:var(--ink-2)}
+.hist-date{margin-inline-start:auto;color:var(--muted);font-size:12px}
+
+.explain{margin-top:12px;border:1px dashed color-mix(in srgb,var(--brand) 35%,var(--line));border-radius:14px;padding:12px 14px;background:color-mix(in srgb,var(--brand-soft) 55%,transparent);display:flex;flex-direction:column;gap:10px}
+.explain-row{display:flex;gap:10px;align-items:flex-start}
+.explain-tag{flex:none;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--brand);color:#fff;white-space:nowrap}
+.explain-tag.key{background:var(--warn);}
+.explain-row p{font-size:13.5px;color:var(--ink-2);line-height:1.7}
+.rev-explain{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:4px}
+.rev-explain p{font-size:13px;color:var(--ink-2);line-height:1.7}
+.rev-explain b{color:var(--ink)}
+.rev-badge.hard{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+
+.flip{perspective:1400px;margin-top:6px}
+.flip-inner{position:relative;width:100%;min-height:min(62vh,430px);transition:transform .55s cubic-bezier(.22,1,.36,1);transform-style:preserve-3d}
+.flip-inner.is-flipped{transform:rotateY(180deg)}
+.flip-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-lg);padding:clamp(18px,4vw,32px);display:flex;flex-direction:column;gap:14px;justify-content:center}
+.flip-back{transform:rotateY(180deg);background:linear-gradient(160deg,var(--brand-soft),var(--surface));justify-content:flex-start;overflow:auto}
+.card-q{font-family:var(--font-en);font-size:clamp(17px,3vw,22px);font-weight:600;line-height:1.5;text-align:left;color:var(--ink)}
+.card-a{font-family:var(--font-en);font-size:clamp(16px,2.8vw,20px);font-weight:700;text-align:left;color:var(--ok);background:var(--ok-soft);padding:12px 14px;border-radius:12px}
+.card-why{font-size:14px;line-height:1.8;color:var(--ink-2)}
+.card-key{font-size:13.5px;font-weight:700;color:var(--warn);background:var(--warn-soft);padding:10px 12px;border-radius:11px;line-height:1.7}
+.flip-hint{font-size:12.5px;color:var(--muted);text-align:center}
+
+/* ===== palettes (اختيار المستخدم) ===== */
+html[data-palette="wine"]{
+  --brand:#7a1f3d; --brand-2:#c08a3e; --brand-soft:#fbeef1;
+  --bg:#fbf7f6; --bg-2:#f5e9ea; --ink:#2a1520; --ink-2:#4a2f38; --line:#eadfe0;
+}
+html[data-palette="wine"][data-theme="dark"]{
+  --brand:#e08fa8; --brand-2:#e0b070; --brand-soft:#2c1620;
+  --bg:#120b10; --bg-2:#1a1016; --surface:#1c1218; --surface-2:#170f14; --line:#3a2530; --ink:#f6e9ee; --ink-2:#d9c3cc; --muted:#a98a97;
+}
+html[data-palette="violet"]{
+  --brand:#5b21b6; --brand-2:#f2643c; --brand-soft:#f4ecff;
+  --bg:#faf8ff; --bg-2:#f1ebff; --ink:#1b1230; --ink-2:#3b3358; --line:#e6dffb;
+}
+html[data-palette="violet"][data-theme="dark"]{
+  --brand:#b79cff; --brand-2:#ff8f6b; --brand-soft:#241a3f;
+  --bg:#0c0918; --bg-2:#130f22; --surface:#171128; --surface-2:#120d20; --line:#2e2547; --ink:#efeaff; --ink-2:#c8bfe6; --muted:#9b92bd;
+}
+html[data-palette="ember"]{
+  --brand:#c2410c; --brand-2:#7c2d12; --brand-soft:#fff0e6;
+  --bg:#fdf8f3; --bg-2:#f8ece0; --ink:#2a1a10; --ink-2:#4d3626; --line:#eedfd0;
+}
+html[data-palette="ember"][data-theme="dark"]{
+  --brand:#ff9a5c; --brand-2:#d97706; --brand-soft:#2e1a0e;
+  --bg:#120c07; --bg-2:#1a1109; --surface:#1e140c; --surface-2:#180f08; --line:#3a2818; --ink:#fbf0e6; --ink-2:#dcc7b4; --muted:#ab937f;
+}
+
+/* ===== interaction polish ===== */
+.screen.is-active .card,.screen.is-active .hero>*,.screen.is-active .result-hero>*{animation:rise .5s cubic-bezier(.22,1,.36,1) both}
+.screen.is-active .card:nth-of-type(2){animation-delay:.06s}
+.screen.is-active .card:nth-of-type(3){animation-delay:.12s}
+.screen.is-active .hero>*:nth-child(2){animation-delay:.04s}
+.screen.is-active .hero>*:nth-child(3){animation-delay:.08s}
+.screen.is-active .hero>*:nth-child(4){animation-delay:.12s}
+
+.opt:active:not(:disabled){transform:scale(.985)}
+.opt.is-correct{animation:popIn .35s cubic-bezier(.22,1,.36,1)}
+.opt.is-wrong{animation:shake .4s cubic-bezier(.36,.07,.19,.97)}
+@keyframes popIn{0%{transform:scale(.97)}60%{transform:scale(1.012)}100%{transform:scale(1)}}
+@keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-6px)}40%,60%{transform:translateX(6px)}}
+
+.feedback{animation:rise .3s both}
+.explain{animation:explainIn .45s cubic-bezier(.22,1,.36,1) both;animation-delay:.12s}
+@keyframes explainIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.q-actions{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.confirm-note{font-size:13px;font-weight:700;color:var(--ok);background:var(--ok-soft);padding:7px 12px;border-radius:999px;animation:rise .3s both}
+#confirmAnswer{animation:rise .25s both}
+
+.pal{transition:background .25s ease,color .25s ease,border-color .25s ease,transform .15s ease}
+.pal:active{transform:scale(.94)}
+.stat b{transition:color .3s}
+.rev-item{animation:rise .4s both}
+.rev-item:nth-child(2){animation-delay:.03s}
+.rev-item:nth-child(3){animation-delay:.06s}
+.rev-item:nth-child(4){animation-delay:.09s}
+
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234f46e5'/%3E%3Ctext x='50' y='68' font-size='52' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EO%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+<div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<header class="topbar">
+  <a class="brand" href="#" aria-label="الرئيسية">
+    <span class="brand-mark">O2</span>
+    <span class="brand-text">
+      <strong>بنك أسئلة OOP2</strong>
+      <small>CS311 · كلية الحاسبات والذكاء الاصطناعي · جامعة سوهاج</small>
+    </span>
+  </a>
+  <div class="topbar-actions">
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="تبديل الوضع الليلي" title="الوضع الليلي">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- ============ START ============ -->
+  <section class="screen is-active" id="screen-start" aria-labelledby="startTitle">
+    <div class="hero">
+      <span class="pill">CS311 · Object-Oriented Programming II</span>
+      <h1 id="startTitle">اختبار <span class="grad">OOP2</span> التفاعلي</h1>
+      <p class="lead">
+        80 سؤال اختيار من متعدد من محاضرات 1–8 — <span dir="ltr">C# Windows Forms GUI</span>.
+        الإجابات الصحيحة مأخوذة من مفتاح الإجابة داخل الملف نفسه.
+      </p>
+      <div class="chips">
+        <span class="chip"><b>80</b> سؤال</span>
+        <span class="chip"><b>8</b> محاضرات</span>
+        <span class="chip"><b>4</b> اختيارات لكل سؤال</span>
+        <span class="chip chip-ok">إجابات من الملف</span>
+      </div>
+    </div>
+
+    <div class="resume-card" id="resumeCard" hidden>
+      <div>
+        <strong>عندك محاولة مش مكتملة</strong>
+        <p id="resumeMeta" class="muted"></p>
+      </div>
+      <div class="resume-actions">
+        <button class="btn btn-primary" id="resumeBtn" type="button">كمّل من حيث وقفت</button>
+        <button class="btn btn-ghost" id="discardBtn" type="button">ابدأ من جديد</button>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2 class="card-title">اختر طريقة التدريب</h2>
+        <div class="mode-list" role="radiogroup" aria-label="طريقة التدريب">
+          <button class="mode is-selected" data-mode="practice" role="radio" aria-checked="true" type="button">
+            <span class="mode-icon">🎯</span>
+            <span class="mode-body">
+              <strong>تدريب</strong>
+              <small>تصحيح فوري بعد كل سؤال، والوقت بيعدّ للأمام.</small>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </button>
+          <button class="mode" data-mode="exam" role="radio" aria-checked="false" type="button">
+            <span class="mode-icon">⏱️</span>
+            <span class="mode-body">
+              <strong>امتحان</strong>
+              <small>60 دقيقة، مفيش تصحيح قبل التسليم، وتقدر تعلّم أسئلة ترجع لها.</small>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <h2 class="card-title mt">إعدادات</h2>
+        <label class="switch">
+          <input type="checkbox" id="shuffleQ" />
+          <span class="switch-ui" aria-hidden="true"></span>
+          <span class="switch-label">خلط ترتيب الأسئلة</span>
+        </label>
+        <label class="switch">
+          <input type="checkbox" id="shuffleO" />
+          <span class="switch-ui" aria-hidden="true"></span>
+          <span class="switch-label">خلط ترتيب الاختيارات</span>
+        </label>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">المحاضرات</h2>
+        <p class="muted small">سيبة الكل محدّد لو عايز الاختبار كامل، أو اختار محاضرات معيّنة.</p>
+        <div class="lectures" id="lecturePicker"></div>
+        <div class="lecture-actions">
+          <button class="link-btn" id="allLectures" type="button">تحديد الكل</button>
+          <span class="dot">·</span>
+          <button class="link-btn" id="noLectures" type="button">إلغاء الكل</button>
+        </div>
+        <p class="muted small" id="selectionCount"></p>
+      </div>
+    </div>
+
+    <div class="start-actions">
+      <button class="btn btn-primary btn-lg" id="startBtn" type="button">ابدأ الاختبار</button>
+      <div class="alt-actions">
+        <button class="btn btn-ghost" id="cardsBtn" type="button">بطاقات مذاكرة</button>
+        <button class="btn btn-ghost" id="drillBtn" type="button" hidden>درّب على أخطائي</button>
+      </div>
+      <p class="muted small" id="bestScore"></p>
+    </div>
+
+    <div class="card mt-card" id="historyCard" hidden>
+      <div class="review-head">
+        <h2 class="card-title">آخر المحاولات</h2>
+        <button class="link-btn" id="clearHistory" type="button">مسح السجل</button>
+      </div>
+      <div id="historyList" class="mini-history"></div>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section class="screen" id="screen-quiz" aria-labelledby="quizTitle">
+    <h1 class="sr-only" id="quizTitle">الاختبار</h1>
+    <div class="quiz-head">
+      <div class="quiz-head-row">
+        <button class="btn btn-ghost btn-sm" id="exitBtn" type="button">خروج</button>
+        <div class="quiz-meta">
+          <span id="qCounter" class="counter">سؤال 1 / 80</span>
+          <span class="timer" id="timer" aria-live="off">00:00</span>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="paletteBtn" type="button">الخريطة</button>
+      </div>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="80" aria-valuenow="0" id="progressBar">
+        <span class="progress-fill" id="progressFill"></span>
+      </div>
+    </div>
+
+    <div class="q-card" id="qCard">
+      <div class="q-top">
+        <span class="q-lecture" id="qLecture"></span>
+        <button class="flag-btn" id="flagBtn" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3v18M6 4h11l-2.2 4L17 12H6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>علّم</span>
+        </button>
+      </div>
+      <p class="q-text" id="qText" dir="ltr"></p>
+      <div class="options" id="options" role="radiogroup" aria-labelledby="qText"></div>
+      <div class="q-actions">
+        <button class="btn btn-primary" id="confirmAnswer" type="button" hidden>تأكيد الإجابة</button>
+        <span class="confirm-note" id="confirmNote" hidden>تم تأكيد إجابتك ✓</span>
+      </div>
+      <div class="feedback" id="feedback" hidden>
+        <span class="feedback-icon" id="feedbackIcon" aria-hidden="true"></span>
+        <span id="feedbackText"></span>
+      </div>
+      <div class="explain" id="explainBox" hidden>
+        <div class="explain-row">
+          <span class="explain-tag">ليه صح</span>
+          <p id="explainWhy"></p>
+        </div>
+        <div class="explain-row">
+          <span class="explain-tag key">مفتاح تذكّر</span>
+          <p id="explainKey"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="quiz-foot">
+      <button class="btn btn-ghost" id="prevBtn" type="button">السابق</button>
+      <div class="foot-mid">
+        <span class="answered-note" id="answeredNote"></span>
+      </div>
+      <button class="btn btn-primary" id="nextBtn" type="button">التالي</button>
+    </div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section class="screen" id="screen-result" aria-labelledby="resultTitle">
+    <div class="result-hero">
+      <div class="ring">
+        <svg viewBox="0 0 120 120" width="150" height="150" aria-hidden="true"><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--brand)"/><stop offset="100%" stop-color="var(--brand-2)"/></linearGradient></defs>
+          <circle class="ring-bg" cx="60" cy="60" r="52" fill="none" stroke-width="10"/>
+          <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52" fill="none" stroke-width="10" stroke-linecap="round"/>
+        </svg>
+        <div class="ring-center">
+          <strong id="scorePct">0%</strong>
+          <small id="scoreFrac">0 / 80</small>
+        </div>
+      </div>
+      <div class="result-copy">
+        <h1 id="resultTitle">النتيجة</h1>
+        <p class="verdict" id="verdict"></p>
+        <div class="stat-grid">
+          <div class="stat ok"><b id="statCorrect">0</b><span>صحيح</span></div>
+          <div class="stat bad"><b id="statWrong">0</b><span>خطأ</span></div>
+          <div class="stat skip"><b id="statSkipped">0</b><span>متروك</span></div>
+          <div class="stat time"><b id="statTime">0:00</b><span>الوقت</span></div>
+        </div>
+        <div class="result-actions">
+          <button class="btn btn-primary" id="retryWrong" type="button">إعادة الغلط فقط</button>
+          <button class="btn btn-ghost" id="shareBtn" type="button">مشاركة النتيجة كصورة</button>
+          <button class="btn btn-ghost" id="drillBtn2" type="button">درّب على أخطائي</button>
+          <button class="btn btn-ghost" id="retryAll" type="button">اختبار جديد</button>
+          <button class="btn btn-ghost" id="homeBtn" type="button">الرئيسية</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="lectureBreakdownCard">
+      <h2 class="card-title">تفصيل بالمحاضرات</h2>
+      <div id="lectureBreakdown" class="breakdown"></div>
+    </div>
+
+    <div class="card">
+      <div class="review-head">
+        <h2 class="card-title">المراجعة</h2>
+        <div class="filters" id="reviewFilters">
+          <button class="filter is-active" data-filter="all" type="button">الكل</button>
+          <button class="filter" data-filter="wrong" type="button">الغلط</button>
+          <button class="filter" data-filter="skipped" type="button">المتروك</button>
+          <button class="filter" data-filter="flagged" type="button">المعلّم</button>
+        </div>
+      </div>
+      <div id="reviewList" class="review-list"></div>
+    </div>
+  </section>
+  <!-- ============ FLASHCARDS ============ -->
+  <section class="screen" id="screen-cards" aria-labelledby="cardsTitle">
+    <h1 class="sr-only" id="cardsTitle">بطاقات مذاكرة</h1>
+    <div class="quiz-head">
+      <div class="quiz-head-row">
+        <button class="btn btn-ghost btn-sm" id="cardsBack" type="button">خروج</button>
+        <span class="counter" id="cardsCounter">بطاقة 1 / 80</span>
+        <button class="btn btn-ghost btn-sm" id="cardsShuffle" type="button">خلط</button>
+      </div>
+      <div class="progress"><span class="progress-fill" id="cardsProgress"></span></div>
+    </div>
+
+    <div class="flip" id="flipCard" role="button" tabindex="0" aria-label="اقلب البطاقة">
+      <div class="flip-inner" id="flipInner">
+        <div class="flip-face flip-front">
+          <span class="q-lecture" id="cardLecture"></span>
+          <p class="card-q" id="cardQ" dir="ltr"></p>
+          <span class="flip-hint">اضغط لعرض الإجابة</span>
+        </div>
+        <div class="flip-face flip-back">
+          <p class="card-a" id="cardA" dir="ltr"></p>
+          <p class="card-why" id="cardWhy"></p>
+          <p class="card-key" id="cardKey"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="quiz-foot">
+      <button class="btn btn-ghost" id="cardPrev" type="button">السابق</button>
+      <div class="foot-mid"><span class="answered-note">اضغط المسافة للقلب</span></div>
+      <button class="btn btn-primary" id="cardNext" type="button">التالي</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- palette -->
+<div class="drawer" id="paletteDrawer" hidden>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="خريطة الأسئلة">
+    <div class="drawer-head">
+      <strong>خريطة الأسئلة</strong>
+      <button class="icon-btn" id="closePalette" type="button" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="legend">
+      <span><i class="lg lg-cur"></i>الحالي</span>
+      <span><i class="lg lg-ans"></i>متجاوب</span>
+      <span><i class="lg lg-flag"></i>معلّم</span>
+      <span><i class="lg lg-empty"></i>لسه</span>
+    </div>
+    <div class="palette-grid" id="paletteGrid"></div>
+    <button class="btn btn-primary btn-block" id="finishBtn" type="button">تسليم وإنهاء</button>
+  </div>
+</div>
+
+<div class="confirm" id="confirmBox" hidden>
+  <div class="confirm-panel" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <h3 id="confirmTitle">متأكد؟</h3>
+    <p id="confirmText" class="muted"></p>
+    <div class="confirm-actions">
+      <button class="btn btn-ghost" id="confirmNo" type="button">رجوع</button>
+      <button class="btn btn-primary" id="confirmYes" type="button">تأكيد</button>
+    </div>
+  </div>
+</div>
+
+<footer class="site-foot">
+  <p>بنك أسئلة <span dir="ltr">OOP2 — CS311</span> · إعداد د. محمد خليل · الإجابات من مفتاح الإجابة داخل الملف.</p>
+</footer>
+
+<script>
+/* بيانات بنك أسئلة OOP2 — 80 سؤالًا (CS311) */
+window.QUESTIONS = [
+{
+"id": 1,
+"lecture": "1",
+"lectureTitle": "Lecture 1: Introduction to C# and First Form",
+"q": "Which modern object-oriented programming language was released with Visual Studio .NET 2002?",
+"options": [
+"Java",
+"Python",
+"C# Language",
+"SQL Server"
+],
+"answer": 2
+},
+{
+"id": 2,
+"lecture": "1",
+"lectureTitle": "Lecture 1: Introduction to C# and First Form",
+"q": "What are the two primary components that form the .NET Framework architecture?",
+"options": [
+"Visual Studio + Toolbox",
+"Windows Forms + Controls",
+"SQL Server + Database",
+"CLR + Class Library"
+],
+"answer": 3
+},
+{
+"id": 3,
+"lecture": "1",
+"lectureTitle": "Lecture 1: Introduction to C# and First Form",
+"q": "Which .NET component manages the execution of IL code and memory through Garbage Collection?",
+"options": [
+"C# Compiler",
+"Windows Forms",
+"Class Library",
+"CLR Runtime"
+],
+"answer": 3
+},
+{
+"id": 4,
+"lecture": "1",
+"lectureTitle": "Lecture 1: Introduction to C# and First Form",
+"q": "Which Visual Studio 2015 window is used to modify control properties such as Name, Text, and BackColor?",
+"options": [
+"Toolbox Window",
+"Solution Explorer",
+"Properties Window",
+"Output Window"
+],
+"answer": 2
+},
+{
+"id": 5,
+"lecture": "1",
+"lectureTitle": "Lecture 1: Introduction to C# and First Form",
+"q": "Which Visual Studio 2015 window contains UI controls such as Button, Label, and TextBox?",
+"options": [
+"Toolbox Window",
+"Properties Window",
+"Solution Explorer",
+"Output Window"
+],
+"answer": 0
+},
+{
+"id": 6,
+"lecture": "1",
+"lectureTitle": "Lecture 1: Introduction to C# and First Form",
+"q": "From which base class does every Windows Form inherit in a C# GUI application?",
+"options": [
+"System.Windows.Forms.Form",
+"System.Object",
+"System.Windows.Forms.Control",
+"System.Data.DataSet"
+],
+"answer": 0
+},
+{
+"id": 7,
+"lecture": "1",
+"lectureTitle": "Lecture 1: Introduction to C# and First Form",
+"q": "Which statement correctly uses C# 6.0 string interpolation to embed the variable name?",
+"options": [
+"\"Hello name\"",
+"\"Hello $name\"",
+"@\"Hello {name}\"",
+"$\"Hello {name}\""
+],
+"answer": 3
+},
+{
+"id": 8,
+"lecture": "1",
+"lectureTitle": "Lecture 1: Introduction to C# and First Form",
+"q": "Which operator tests whether two values are equal inside an if condition in C#?",
+"options": [
+"=",
+"!=",
+">=",
+"=="
+],
+"answer": 3
+},
+{
+"id": 9,
+"lecture": "1",
+"lectureTitle": "Lecture 1: Introduction to C# and First Form",
+"q": "What default event handler name is generated when double-clicking a button named btnClick?",
+"options": [
+"btnClick_Load",
+"btnClick_TextChanged",
+"btnClick_Click",
+"btnClick_MouseEnter"
+],
+"answer": 2
+},
+{
+"id": 10,
+"lecture": "1",
+"lectureTitle": "Lecture 1: Introduction to C# and First Form",
+"q": "Which method displays a modal popup dialog with a message to the user in Windows Forms?",
+"options": [
+"Form.Close()",
+"Console.WriteLine()",
+"MessageBox.Show()",
+"Label.Text"
+],
+"answer": 2
+},
+{
+"id": 11,
+"lecture": "2",
+"lectureTitle": "Lecture 2: Input Controls & Type Conversion",
+"q": "Which property is used to retrieve text entered by the user inside a TextBox control?",
+"options": [
+"Name",
+"Text",
+"ReadOnly",
+"MaxLength"
+],
+"answer": 1
+},
+{
+"id": 12,
+"lecture": "2",
+"lectureTitle": "Lecture 2: Input Controls & Type Conversion",
+"q": "Which TextBox property hides typed characters behind a masking symbol such as *?",
+"options": [
+"Multiline",
+"PasswordChar",
+"ReadOnly",
+"MaxLength"
+],
+"answer": 1
+},
+{
+"id": 13,
+"lecture": "2",
+"lectureTitle": "Lecture 2: Input Controls & Type Conversion",
+"q": "Which statement correctly reads an integer entered in a TextBox named txtAge?",
+"options": [
+"int age = Convert.ToInt32(txtAge.Text);",
+"int age = txtAge.Text;",
+"string age = txtAge.Text;",
+"int age = txtAge.Value;"
+],
+"answer": 0
+},
+{
+"id": 14,
+"lecture": "2",
+"lectureTitle": "Lecture 2: Input Controls & Type Conversion",
+"q": "Which method parses the string \"3.14\" into a 64-bit floating-point double?",
+"options": [
+"Convert.ToInt32(\"3.14\")",
+"Convert.ToDouble(\"3.14\")",
+"bool.Parse(\"3.14\")",
+"DateTime.Parse(\"3.14\")"
+],
+"answer": 1
+},
+{
+"id": 15,
+"lecture": "2",
+"lectureTitle": "Lecture 2: Input Controls & Type Conversion",
+"q": "How do int.Parse and Convert.ToInt32 behave differently when passed a null input?",
+"options": [
+"int.Parse(null) throws; Convert.ToInt32(null) returns 0",
+"Both methods return 0",
+"Both methods throw an exception",
+"Both methods return an empty string"
+],
+"answer": 0
+},
+{
+"id": 16,
+"lecture": "2",
+"lectureTitle": "Lecture 2: Input Controls & Type Conversion",
+"q": "Which method is available on every C# data type to convert its value to a string?",
+"options": [
+"Parse()",
+"GetType()",
+"ToString()",
+"Convert.ToInt32()"
+],
+"answer": 2
+},
+{
+"id": 17,
+"lecture": "2",
+"lectureTitle": "Lecture 2: Input Controls & Type Conversion",
+"q": "Which property provides the selected date from a DateTimePicker control?",
+"options": [
+"SelectedIndex",
+"Text",
+"Checked",
+"Value"
+],
+"answer": 3
+},
+{
+"id": 18,
+"lecture": "2",
+"lectureTitle": "Lecture 2: Input Controls & Type Conversion",
+"q": "What type is returned when subtracting two DateTime values using the - operator?",
+"options": [
+"DateTime",
+"int",
+"TimeSpan",
+"string"
+],
+"answer": 2
+},
+{
+"id": 19,
+"lecture": "2",
+"lectureTitle": "Lecture 2: Input Controls & Type Conversion",
+"q": "What data type does the Value property of a NumericUpDown control return?",
+"options": [
+"int",
+"decimal",
+"double",
+"string"
+],
+"answer": 1
+},
+{
+"id": 20,
+"lecture": "2",
+"lectureTitle": "Lecture 2: Input Controls & Type Conversion",
+"q": "Which exception is thrown when Convert.ToInt32() receives a non-numeric string like \"abc\"?",
+"options": [
+"NullReferenceException",
+"OverflowException",
+"FormatException",
+"DivideByZeroException"
+],
+"answer": 2
+},
+{
+"id": 21,
+"lecture": "3",
+"lectureTitle": "Lecture 3: Selection Controls & Containers",
+"q": "What are the three header parts of a standard for (init; cond; update) loop?",
+"options": [
+"Input, calculation, and output",
+"Try, catch, and finally",
+"Class, method, and object",
+"Initialization, condition, and update"
+],
+"answer": 3
+},
+{
+"id": 22,
+"lecture": "3",
+"lectureTitle": "Lecture 3: Selection Controls & Containers",
+"q": "How does a foreach loop iterate through an array or collection in C#?",
+"options": [
+"Uses a manual index counter",
+"Reverses the collection",
+"Deletes each item after reading it",
+"Visits each item in order without a counter"
+],
+"answer": 3
+},
+{
+"id": 23,
+"lecture": "3",
+"lectureTitle": "Lecture 3: Selection Controls & Containers",
+"q": "How do break and continue differ inside a loop body?",
+"options": [
+"Both skip the current iteration",
+"break ends the loop; continue skips to the next iteration",
+"Both stop the application",
+"Both reset the loop counter"
+],
+"answer": 1
+},
+{
+"id": 24,
+"lecture": "3",
+"lectureTitle": "Lecture 3: Selection Controls & Containers",
+"q": "Which control allows the user to select only one option from a mutually exclusive group?",
+"options": [
+"CheckBox",
+"RadioButton",
+"TextBox",
+"Label"
+],
+"answer": 1
+},
+{
+"id": 25,
+"lecture": "3",
+"lectureTitle": "Lecture 3: Selection Controls & Containers",
+"q": "Which boolean property indicates whether a CheckBox or RadioButton is selected?",
+"options": [
+"Checked",
+"Enabled",
+"Visible",
+"Text"
+],
+"answer": 0
+},
+{
+"id": 26,
+"lecture": "3",
+"lectureTitle": "Lecture 3: Selection Controls & Containers",
+"q": "Which control allows users to check multiple independent options at the same time?",
+"options": [
+"RadioButton",
+"GroupBox",
+"Label",
+"CheckBox"
+],
+"answer": 3
+},
+{
+"id": 27,
+"lecture": "3",
+"lectureTitle": "Lecture 3: Selection Controls & Containers",
+"q": "Which CheckBox property enables a third Indeterminate state when set to true?",
+"options": [
+"Checked",
+"ThreeState",
+"AutoSize",
+"ReadOnly"
+],
+"answer": 1
+},
+{
+"id": 28,
+"lecture": "3",
+"lectureTitle": "Lecture 3: Selection Controls & Containers",
+"q": "Which container displays a visible header caption ( Text ) and does not support AutoScroll?",
+"options": [
+"GroupBox",
+"Panel",
+"TabControl",
+"FlowLayoutPanel"
+],
+"answer": 0
+},
+{
+"id": 29,
+"lecture": "3",
+"lectureTitle": "Lecture 3: Selection Controls & Containers",
+"q": "Which container has no visible title caption and supports AutoScroll = true for overflow?",
+"options": [
+"GroupBox",
+"RadioButton",
+"Panel",
+"CheckBox"
+],
+"answer": 2
+},
+{
+"id": 30,
+"lecture": "3",
+"lectureTitle": "Lecture 3: Selection Controls & Containers",
+"q": "What happens when groupBox1.Enabled = false is executed at runtime?",
+"options": [
+"All child controls are deleted",
+"All child controls become disabled",
+"The GroupBox title disappears",
+"All child controls move to another Form"
+],
+"answer": 1
+},
+{
+"id": 31,
+"lecture": "4",
+"lectureTitle": "Lecture 4: ComboBox, ListBox & Arrays/Lists",
+"q": "Which control displays a compact single-line dropdown list for selecting one item?",
+"options": [
+"ListBox",
+"GroupBox",
+"Panel",
+"ComboBox"
+],
+"answer": 3
+},
+{
+"id": 32,
+"lecture": "4",
+"lectureTitle": "Lecture 4: ComboBox, ListBox & Arrays/Lists",
+"q": "Which setting prevents users from typing arbitrary text into a ComboBox?",
+"options": [
+"Sorted = true",
+"DropDownStyle = ComboBoxStyle.DropDownList",
+"Items.Clear()",
+"AutoCompleteMode = Suggest"
+],
+"answer": 1
+},
+{
+"id": 33,
+"lecture": "4",
+"lectureTitle": "Lecture 4: ComboBox, ListBox & Arrays/Lists",
+"q": "What value does SelectedIndex have when no item is selected in a ComboBox or ListBox?",
+"options": [
+"-1",
+"0",
+"1",
+"null"
+],
+"answer": 0
+},
+{
+"id": 34,
+"lecture": "4",
+"lectureTitle": "Lecture 4: ComboBox, ListBox & Arrays/Lists",
+"q": "Which control displays multiple visible items in a vertical list and supports multi-selection?",
+"options": [
+"ComboBox",
+"TextBox",
+"ListBox",
+"GroupBox"
+],
+"answer": 2
+},
+{
+"id": 35,
+"lecture": "4",
+"lectureTitle": "Lecture 4: ComboBox, ListBox & Arrays/Lists",
+"q": "Which ListBox property value enables selecting multiple items using Shift or Ctrl?",
+"options": [
+"SelectionMode.MultiExtended",
+"SelectionMode.One",
+"DropDownStyle.DropDownList",
+"Sorted = true"
+],
+"answer": 0
+},
+{
+"id": 36,
+"lecture": "4",
+"lectureTitle": "Lecture 4: ComboBox, ListBox & Arrays/Lists",
+"q": "Which method adds a new item to a ListBox or ComboBox at runtime?",
+"options": [
+"Items.Add()",
+"Items.Clear()",
+"Items.Remove()",
+"Items.Count"
+],
+"answer": 0
+},
+{
+"id": 37,
+"lecture": "4",
+"lectureTitle": "Lecture 4: ComboBox, ListBox & Arrays/Lists",
+"q": "How do Items.Remove(item) and Items.RemoveAt(index) differ?",
+"options": [
+"Both methods delete every item",
+"Remove deletes by value; RemoveAt deletes by index",
+"Remove adds an item; RemoveAt counts items",
+"Both methods sort the list"
+],
+"answer": 1
+},
+{
+"id": 38,
+"lecture": "4",
+"lectureTitle": "Lecture 4: ComboBox, ListBox & Arrays/Lists",
+"q": "Which method removes all items from a ListBox or ComboBox immediately?",
+"options": [
+"Items.Clear()",
+"Items.Add()",
+"Items.Remove()",
+"Items.Count"
+],
+"answer": 0
+},
+{
+"id": 39,
+"lecture": "4",
+"lectureTitle": "Lecture 4: ComboBox, ListBox & Arrays/Lists",
+"q": "Which namespace must be imported with using to declare a generic List<string>?",
+"options": [
+"System.Windows.Forms",
+"System.Data.SqlClient",
+"System.Drawing",
+"System.Collections.Generic"
+],
+"answer": 3
+},
+{
+"id": 40,
+"lecture": "4",
+"lectureTitle": "Lecture 4: ComboBox, ListBox & Arrays/Lists",
+"q": "What exception is thrown if you access SelectedItem.ToString() while SelectedIndex == -1?",
+"options": [
+"FormatException",
+"IndexOutOfRangeException",
+"NullReferenceException",
+"DivideByZeroException"
+],
+"answer": 2
+},
+{
+"id": 41,
+"lecture": "5",
+"lectureTitle": "Lecture 5: Data Validation & Strings",
+"q": "When does string.IsNullOrEmpty(s) return true?",
+"options": [
+"When s contains only spaces",
+"When s is null or \"\"",
+"When s contains any text",
+"When s contains only numbers"
+],
+"answer": 1
+},
+{
+"id": 42,
+"lecture": "5",
+"lectureTitle": "Lecture 5: Data Validation & Strings",
+"q": "How is string.IsNullOrWhiteSpace(s) stricter than string.IsNullOrEmpty(s)?",
+"options": [
+"It checks whether an email is valid",
+"It removes spaces from the text",
+"It converts text into a number",
+"It is also true for text containing only spaces or tabs"
+],
+"answer": 3
+},
+{
+"id": 43,
+"lecture": "5",
+"lectureTitle": "Lecture 5: Data Validation & Strings",
+"q": "How does calling .Trim() affect the string variable it is called on?",
+"options": [
+"It returns a new string trimmed at both ends",
+"It changes the original string in place",
+"It removes spaces inside words",
+"It counts the removed spaces"
+],
+"answer": 0
+},
+{
+"id": 44,
+"lecture": "5",
+"lectureTitle": "Lecture 5: Data Validation & Strings",
+"q": "What kind of member is Length on a C# string object?",
+"options": [
+"A method that extracts part of the string",
+"An event raised when text changes",
+"A property that returns the character count",
+"A field that stores the string"
+],
+"answer": 2
+},
+{
+"id": 45,
+"lecture": "5",
+"lectureTitle": "Lecture 5: Data Validation & Strings",
+"q": "What does s.Substring(start, length) perform on a string s?",
+"options": [
+"Extracts part of s using start and length",
+"Replaces one word with another",
+"Removes all spaces from s",
+"Returns the total character count"
+],
+"answer": 0
+},
+{
+"id": 46,
+"lecture": "5",
+"lectureTitle": "Lecture 5: Data Validation & Strings",
+"q": "What visual feedback does an ErrorProvider control display on a Windows Form?",
+"options": [
+"A message box in the center of the screen",
+"A password mask inside the TextBox",
+"A red error icon with a tooltip beside the control",
+"A table of database records"
+],
+"answer": 2
+},
+{
+"id": 47,
+"lecture": "5",
+"lectureTitle": "Lecture 5: Data Validation & Strings",
+"q": "How do you clear the error icon for a specific control using errorProvider1?",
+"options": [
+"Call control.Focus()",
+"Call errorProvider1.SetError(control, \"\")",
+"Call control.Clear()",
+"Call this.Close()"
+],
+"answer": 1
+},
+{
+"id": 48,
+"lecture": "5",
+"lectureTitle": "Lecture 5: Data Validation & Strings",
+"q": "What does the mask character 0 require in a MaskedTextBox.Mask string?",
+"options": [
+"An optional digit",
+"A required letter",
+"A required digit from 0 to 9",
+"A literal dash symbol"
+],
+"answer": 2
+},
+{
+"id": 49,
+"lecture": "5",
+"lectureTitle": "Lecture 5: Data Validation & Strings",
+"q": "Which boolean property of MaskedTextBox indicates that all required mask positions are filled?",
+"options": [
+"Text",
+"Mask",
+"ReadOnly",
+"MaskCompleted"
+],
+"answer": 3
+},
+{
+"id": 50,
+"lecture": "5",
+"lectureTitle": "Lecture 5: Data Validation & Strings",
+"q": "How should multiple catch blocks be ordered in C# exception handling?",
+"options": [
+"Catch Exception before specific types",
+"Catch specific exceptions before Exception",
+"Write catch before try",
+"Use finally instead of catch"
+],
+"answer": 1
+},
+{
+"id": 51,
+"lecture": "6",
+"lectureTitle": "Lecture 6: Multi-Form Management & Tool Strips",
+"q": "What is the key difference between Form.Show() and Form.ShowDialog()?",
+"options": [
+"Show() is modeless; ShowDialog() is modal",
+"Show() is modal; ShowDialog() is modeless",
+"Both methods close the Form",
+"Both methods restart the application"
+],
+"answer": 0
+},
+{
+"id": 52,
+"lecture": "6",
+"lectureTitle": "Lecture 6: Multi-Form Management & Tool Strips",
+"q": "For a modeless form opened with Show(), how do Form.Close() and Form.Hide() differ?",
+"options": [
+"Close() only hides the Form; Hide() disposes it",
+"Both methods dispose the Form",
+"Close() disposes the Form; Hide() only makes it invisible",
+"Both methods keep the Form visible"
+],
+"answer": 2
+},
+{
+"id": 53,
+"lecture": "6",
+"lectureTitle": "Lecture 6: Multi-Form Management & Tool Strips",
+"q": "What is the cleanest way to pass data to Form2 at the moment it is created?",
+"options": [
+"Show the data in a MessageBox",
+"Pass the data through Form2's constructor",
+"Store the data in the MenuStrip",
+"Exit the application before opening Form2"
+],
+"answer": 1
+},
+{
+"id": 54,
+"lecture": "6",
+"lectureTitle": "Lecture 6: Multi-Form Management & Tool Strips",
+"q": "Where does a MenuStrip control dock by default when added to a Windows Form?",
+"options": [
+"At the bottom edge",
+"At the left edge",
+"At the right edge",
+"At the top edge"
+],
+"answer": 3
+},
+{
+"id": 55,
+"lecture": "6",
+"lectureTitle": "Lecture 6: Multi-Form Management & Tool Strips",
+"q": "In the Visual Studio MenuStrip designer, which character inserts a horizontal separator line in a dropdown?",
+"options": [
+"An asterisk (*)",
+"A slash (/)",
+"A hyphen (-)",
+"A plus sign (+)"
+],
+"answer": 2
+},
+{
+"id": 56,
+"lecture": "6",
+"lectureTitle": "Lecture 6: Multi-Form Management & Tool Strips",
+"q": "Which method terminates all message loops and exits a Windows Forms application cleanly?",
+"options": [
+"Form.Hide()",
+"Control.Focus()",
+"MessageBox.Show()",
+"Application.Exit()"
+],
+"answer": 3
+},
+{
+"id": 57,
+"lecture": "6",
+"lectureTitle": "Lecture 6: Multi-Form Management & Tool Strips",
+"q": "Where does a StatusStrip control dock and what information does it display?",
+"options": [
+"At the top; it shows menus",
+"At the bottom; it shows status information",
+"In a popup; it asks a question",
+"In a grid; it shows database rows"
+],
+"answer": 1
+},
+{
+"id": 58,
+"lecture": "6",
+"lectureTitle": "Lecture 6: Multi-Form Management & Tool Strips",
+"q": "What effect does setting Spring = true have on a ToolStripStatusLabel?",
+"options": [
+"It changes the Form's background",
+"It fills the remaining horizontal space",
+"It hides the label",
+"It moves the label to the top"
+],
+"answer": 1
+},
+{
+"id": 59,
+"lecture": "6",
+"lectureTitle": "Lecture 6: Multi-Form Management & Tool Strips",
+"q": "When does the Form_Load event fire during a Form's lifecycle?",
+"options": [
+"After the Form has closed",
+"Every time a button is clicked",
+"When the application exits",
+"Before the Form is shown for the first time"
+],
+"answer": 3
+},
+{
+"id": 60,
+"lecture": "6",
+"lectureTitle": "Lecture 6: Multi-Form Management & Tool Strips",
+"q": "Why must FormClosing be used instead of FormClosed to abort closing?",
+"options": [
+"FormClosed fires before FormClosing",
+"FormClosing fires before closing; FormClosed fires after",
+"Both events fire after closing",
+"FormClosed can cancel closing"
+],
+"answer": 1
+},
+{
+"id": 61,
+"lecture": "7",
+"lectureTitle": "Lecture 7: Mastering DataGridView",
+"q": "Which Windows Forms control displays structured tabular data in rows and columns?",
+"options": [
+"DateTimePicker",
+"MenuStrip",
+"TextBox",
+"DataGridView"
+],
+"answer": 3
+},
+{
+"id": 62,
+"lecture": "7",
+"lectureTitle": "Lecture 7: Mastering DataGridView",
+"q": "Which SelectionMode highlights an entire record row when clicked for cleaner UX?",
+"options": [
+"FullRowSelect",
+"ReadOnly = true",
+"AllowUserToAddRows = false",
+"AutoSizeColumnsMode = Fill"
+],
+"answer": 0
+},
+{
+"id": 63,
+"lecture": "7",
+"lectureTitle": "Lecture 7: Mastering DataGridView",
+"q": "What does setting AllowUserToAddRows = false do on a DataGridView?",
+"options": [
+"It hides the blank row for adding records",
+"It deletes all existing rows",
+"It hides the column headers",
+"It disables scrolling"
+],
+"answer": 0
+},
+{
+"id": 64,
+"lecture": "7",
+"lectureTitle": "Lecture 7: Mastering DataGridView",
+"q": "Which method adds a new column programmatically with a key name and header caption?",
+"options": [
+"dgvStudents.Rows.Add(\"id\", \"ID\")",
+"dgvStudents.DataSource = null",
+"dgvStudents.Columns.Clear()",
+"dgvStudents.Columns.Add(\"id\", \"ID\")"
+],
+"answer": 3
+},
+{
+"id": 65,
+"lecture": "7",
+"lectureTitle": "Lecture 7: Mastering DataGridView",
+"q": "Which expression accesses the cell in the first row and second column of dgvStudents?",
+"options": [
+"dgvStudents.Rows[1].Cells[0].Value",
+"dgvStudents.Rows[0].Cells[1].Value",
+"dgvStudents.Rows[0].Cells[0].Value",
+"dgvStudents.Columns[1].HeaderText"
+],
+"answer": 1
+},
+{
+"id": 66,
+"lecture": "7",
+"lectureTitle": "Lecture 7: Mastering DataGridView",
+"q": "What data type is Cell.Value in DataGridView and how should it be converted to text?",
+"options": [
+"int; it always stores a whole number",
+"bool; it stores true or false",
+"object; check for null before ToString()",
+"string; it is always text"
+],
+"answer": 2
+},
+{
+"id": 67,
+"lecture": "7",
+"lectureTitle": "Lecture 7: Mastering DataGridView",
+"q": "What does dgvStudents.CurrentRow return at runtime?",
+"options": [
+"The total number of rows",
+"The current column",
+"The value of the current cell",
+"The row containing the current cell; null if there is no current cell"
+],
+"answer": 3
+},
+{
+"id": 68,
+"lecture": "7",
+"lectureTitle": "Lecture 7: Mastering DataGridView",
+"q": "How do Rows.Clear() and Columns.Clear() differ in DataGridView?",
+"options": [
+"Rows.Clear() removes columns; Columns.Clear() removes rows",
+"Rows.Clear() removes rows; Columns.Clear() removes columns",
+"Both methods clear the entire grid",
+"Neither method changes the grid"
+],
+"answer": 1
+},
+{
+"id": 69,
+"lecture": "7",
+"lectureTitle": "Lecture 7: Mastering DataGridView",
+"q": "What happens when AutoSizeColumnsMode is set to DataGridViewAutoSizeColumnsMode. Fill?",
+"options": [
+"All rows are deleted",
+"Column headers are hidden",
+"Columns stretch to fill the grid width",
+"The grid becomes read-only"
+],
+"answer": 2
+},
+{
+"id": 70,
+"lecture": "7",
+"lectureTitle": "Lecture 7: Mastering DataGridView",
+"q": "Which property must be set to false so custom header colors are not ignored?",
+"options": [
+"EnableHeadersVisualStyles = false",
+"ColumnHeadersVisible = false",
+"AllowUserToAddRows = false",
+"ReadOnly = true"
+],
+"answer": 0
+},
+{
+"id": 71,
+"lecture": "8",
+"lectureTitle": "Lecture 8: Database Foundations & SQL",
+"q": "What is a primary advantage of storing data in a database rather than in memory variables?",
+"options": [
+"Data is automatically sorted",
+"Data is stored only in the Form",
+"Data remains saved after the application closes",
+"Data disappears when the Form closes"
+],
+"answer": 2
+},
+{
+"id": 72,
+"lecture": "8",
+"lectureTitle": "Lecture 8: Database Foundations & SQL",
+"q": "Which two constraints define a Primary Key column in a database table?",
+"options": [
+"Values can repeat",
+"Values can be NULL",
+"Each value is unique and cannot be NULL",
+"The key must contain text"
+],
+"answer": 2
+},
+{
+"id": 73,
+"lecture": "8",
+"lectureTitle": "Lecture 8: Database Foundations & SQL",
+"q": "What four fundamental database operations does the acronym CRUD stand for?",
+"options": [
+"Create, Read, Update, Delete",
+"Open, Save, Print, Close",
+"Copy, Paste, Cut, Undo",
+"Connect, Run, Upload, Download"
+],
+"answer": 0
+},
+{
+"id": 74,
+"lecture": "8",
+"lectureTitle": "Lecture 8: Database Foundations & SQL",
+"q": "What does the asterisk symbol * signify in SELECT * FROM Students?",
+"options": [
+"It deletes all rows from Students",
+"It sorts the rows by name",
+"It retrieves all columns from Students",
+"It counts the rows"
+],
+"answer": 2
+},
+{
+"id": 75,
+"lecture": "8",
+"lectureTitle": "Lecture 8: Database Foundations & SQL",
+"q": "What happens if you execute an UPDATE statement without a WHERE clause?",
+"options": [
+"Every row in the table is updated",
+"Only the first row is updated",
+"No row is updated",
+"The table is deleted"
+],
+"answer": 0
+},
+{
+"id": 76,
+"lecture": "8",
+"lectureTitle": "Lecture 8: Database Foundations & SQL",
+"q": "What happens if you execute DELETE FROM Students without a WHERE clause?",
+"options": [
+"All rows are deleted; the table remains",
+"Only the first row is deleted",
+"The table structure is deleted",
+"The database is deleted"
+],
+"answer": 0
+},
+{
+"id": 77,
+"lecture": "8",
+"lectureTitle": "Lecture 8: Database Foundations & SQL",
+"q": "In SQL LIKE pattern matching, what do the wildcards % and _ represent?",
+"options": [
+"% matches numbers only",
+"% matches zero or more characters; _ matches one",
+"Both match exactly one character",
+"Both end the SQL query"
+],
+"answer": 1
+},
+{
+"id": 78,
+"lecture": "8",
+"lectureTitle": "Lecture 8: Database Foundations & SQL",
+"q": "What is the default sort direction of ORDER BY when neither ASC nor DESC is written?",
+"options": [
+"Descending order",
+"Random order",
+"Insertion order",
+"Ascending order"
+],
+"answer": 3
+},
+{
+"id": 79,
+"lecture": "8",
+"lectureTitle": "Lecture 8: Database Foundations & SQL",
+"q": "What is LocalDB in Visual Studio 2015 and what file extension do its database files use?",
+"options": [
+"A graphics editor that creates .cs files",
+"A Form designer that creates .resx files",
+"An email service that saves .sql files",
+"A local SQL Server engine that uses .mdf files"
+],
+"answer": 3
+},
+{
+"id": 80,
+"lecture": "8",
+"lectureTitle": "Lecture 8: Database Foundations & SQL",
+"q": "What does IDENTITY(1,1) do when applied to an integer id column in SQL Server?",
+"options": [
+"Starts at 1 and increases by 1 for each new row",
+"Gives every row the same ID",
+"Stores the current date",
+"Requires the user to enter each ID"
+],
+"answer": 0
+}
+];
+
+</script>
+<script>
+/* شرح ومفاتيح تذكّر لكل سؤال — مكتوبة بالعربي ومبنية على حقائق C# / .NET */
+window.EXPLANATIONS = {
+1: { why: 'لغة C# ظهرت سنة 2002 مع Visual Studio .NET كأول لغة صمّمتها مايكروسوفت من الأساس لمنصة .NET. Java وPython وSQL Server أقدم أو ليست لغة .NET.', key: 'C# = ابنة .NET من أول يوم (2002).' },
+2: { why: 'معمارية .NET Framework بتتكوّن من جزئين: CLR (بيئة التشغيل) وClass Library (مكتبة الأصناف الجاهزة). Visual Studio أداة تطوير، مش جزء من المعمارية.', key: 'NET = CLR + Class Library. الأدوات مش مكوّن.' },
+3: { why: 'الـ CLR هو اللي بيستقبل الـ IL وينفّذه، وبيشيل الذاكرة غير المستخدمة بالـ Garbage Collection. الـ Compiler بيترجم بس، ومش بينفّذ.', key: 'CLR = ينفّذ الـ IL ويشيل الزبالة.' },
+4: { why: 'نافذة Properties هي المخصّصة لتعديل خصائص الكنترول وقت التصميم (Name, Text, BackColor). الـ Toolbox بيضيف كنترولات، والـ Solution Explorer بيدير الملفات.', key: 'خصائص الكنترول = Properties Window.' },
+5: { why: 'الـ Toolbox هو صندوق الأدوات اللي فيه Button وLabel وTextBox لسحبها على الفورم. Properties بتعدّل خصائصها بعد ما تتحط.', key: 'تضيف كنترول؟ Toolbox. تعدّل خصائصه؟ Properties.' },
+6: { why: 'كل Form في Windows Forms بتورث من System.Windows.Forms.Form، واللي هي نفسها بتورث من Control ثم Object.', key: 'الفورم = Form، ودي الأصل لكل الشاشات.' },
+7: { why: 'صيغة String Interpolation في C# 6 بتبدأ بعلامة $ قبل النص، والمتغير بيتحط بين { } بدون علامة +.', key: '$ قبل النص + {المتغير} = Interpolation.' },
+8: { why: 'المقارنة بين قيمتين في شرط if بتستخدم ==. العلامة = إسناد (تعيين قيمة) مش مقارنة.', key: 'مقارنة = ==، تعيين = =.' },
+9: { why: 'لو ضغطت دبل كليك على زرار اسمه btnClick في المصمّم، Visual Studio بتولّد هاندلر باسم btnClick_Click وتربطه بحدث Click.', key: 'اسم الزرار + _ + اسم الحدث = btnClick_Click.' },
+10: { why: 'MessageBox.Show() بتفتح رسالة منبثقة (Modal) بتوقف التعامل مع الفورم لحد ما المستخدم يقفلها. Console.WriteLine بتكتب في الكونسول مش في الويندوز.', key: 'رسالة للمستخدم في WinForms = MessageBox.Show().' },
+11: { why: 'خاصية Text في الـ TextBox بترجّع النص اللي المستخدم كتبه. Name اسم الكنترول في الكود، وReadOnly وMaxLength إعدادات مش محتوى.', key: 'اللي المستخدم كتبه = Text.' },
+12: { why: 'خاصية PasswordChar بتحدد الرمز اللي بيظهر مكان الحروف (زي *). Multiline بتسمح بأكتر من سطر، ومش بتخفي حاجة.', key: 'تخفي الحروف = PasswordChar.' },
+13: { why: 'الـ TextBox بيرجّع نص (string)، فلازم تحويل لرقم بـ Convert.ToInt32. إسناد نص لمتغير int من غير تحويل مش بيترجم أصلاً.', key: 'من TextBox لرقم: Convert.ToInt32(txt.Text).' },
+14: { why: 'Convert.ToDouble بتحوّل نص عشري زي "3.14" إلى double. Convert.ToInt32 بترمي FormatException مع الكسور، وbool.Parse وDateTime.Parse ليهُم أنواع تانية.', key: 'نص فيه كسر عشري؟ ToDouble.' },
+15: { why: 'int.Parse(null) بترمي ArgumentNullException، لكن Convert.ToInt32(null) بترجّع 0 لأنها بتعتبر الـ null كأنه لا شيء.', key: 'Parse(null) يرمي، Convert(null) يرجّع 0.' },
+16: { why: 'ToString() موجودة في كل الأنواع لأنها متعرّفة في System.Object اللي كل الأنواع بتورث منه.', key: 'كل حاجة في C# عندها ToString().' },
+17: { why: 'خاصية Value في DateTimePicker بترجّع التاريخ المختار كقيمة DateTime. Text بترجّع النص المعروض، وChecked بتقول إن القيمة متحدّدة.', key: 'تاريخ مختار = .Value (مش Text).' },
+18: { why: 'طرح DateTime من DateTime بيرجّع TimeSpan (مدة زمنية)، لأن الناتج فرق وقت مش تاريخ.', key: 'تاريخ − تاريخ = مدة (TimeSpan).' },
+19: { why: 'NumericUpDown.Value نوعها decimal، لأنها بتتعامل مع أرقام عشرية بدقة من غير أخطاء تقريب الفاصلة العائمة.', key: 'NumericUpDown = decimal.' },
+20: { why: 'لو النص مش رقم أصلاً زي "abc" بترمي FormatException. OverflowException بتحصل لو الرقم أكبر من مدى int، وNullReferenceException للـ null.', key: 'نص مش رقم = FormatException.' },
+21: { why: 'هيدر حلقة for فيه تلات أجزاء: التهيئة (init)، الشرط (condition)، والتحديث (update) — بالترتيب ده.', key: 'for = ابدأ؛ استمر لو الشرط؛ حدّث.' },
+22: { why: 'foreach بيمشي على العناصر واحد واحد من غير ما تحتاج عدّاد أو index، وبيقرأ كل عنصر بالترتيب.', key: 'foreach = من غير عدّاد.' },
+23: { why: 'break بتخرج من الحلقة بالكامل، وcontinue بتتخطى الدورة الحالية وتكمّل اللي بعدها.', key: 'break يخرج، continue يتخطى.' },
+24: { why: 'الـ RadioButton بتسمح باختيار واحد بس من مجموعة متعارضة (لازم يكونوا في نفس الحاوية زي GroupBox). CheckBox بتسمح بأكتر من اختيار.', key: 'واحد بس = RadioButton.' },
+25: { why: 'خاصية Checked (bool) بتقول إذا كان العنصر متحدد ولا لأ، سواء RadioButton أو CheckBox.', key: 'متحدد؟ Checked = true.' },
+26: { why: 'الـ CheckBox مستقل بذاته، فتقدر تعلّم أكتر من واحد في نفس الوقت، عكس الـ RadioButton.', key: 'اختيارات متعددة = CheckBox.' },
+27: { why: 'لما ThreeState = true، الـ CheckBox بتاخد تلات حالات: متحدد، غير متحدد، وIndeterminate (حالة وسط).', key: 'تلات حالات = ThreeState.' },
+28: { why: 'GroupBox بتظهر بعنوان (Text) فوق الإطار، ومش بتدعم AutoScroll. الـ Panel هي اللي بتدعم AutoScroll.', key: 'عنوان ظاهر = GroupBox.' },
+29: { why: 'الـ Panel مالهاش عنوان ظاهر، وبتدعم AutoScroll = true فبتعمل سكرول لو المحتوى أكبر منها.', key: 'سكرول من غير عنوان = Panel.' },
+30: { why: 'لو عطّلت الـ GroupBox (Enabled = false)، كل الكنترولات اللي جواها بتتعطّل معاها، ومش بتتحذف.', key: 'عطّل الحاوية = عطّل اللي جواها.' },
+31: { why: 'الـ ComboBox بتعرض قائمة منسدلة في سطر واحد لاختيار عنصر واحد. الـ ListBox بتعرض كذا عنصر في نفس الوقت.', key: 'قائمة منسدلة = ComboBox.' },
+32: { why: 'DropDownStyle = DropDownList بيخلي المستخدم يختار من القائمة بس ومش يقدر يكتب نص من عنده.', key: 'منع الكتابة = DropDownList.' },
+33: { why: 'لما مفيش عنصر متحدد، SelectedIndex بيكون -1 (مش 0 ولا null). الكود لازم يتأكد من القيمة دي قبل الاستخدام.', key: 'مفيش اختيار = -1.' },
+34: { why: 'الـ ListBox بتعرض عناصر كتير في قائمة رأسية، وبتدعم اختيار أكتر من عنصر حسب SelectionMode.', key: 'قائمة رأسية متعددة = ListBox.' },
+35: { why: 'SelectionMode.MultiExtended بتسمح باختيار متعدد باستخدام Shift للنطاق أو Ctrl للعناصر المتفرقة.', key: 'Shift/Ctrl = MultiExtended.' },
+36: { why: 'Items.Add() بتضيف عنصر جديد للقائمة وقت التشغيل. Clear بتمسح الكل، وCount عدد العناصر.', key: 'إضافة = Items.Add().' },
+37: { why: 'Remove(item) بتحذف بالقيمة نفسها، وRemoveAt(index) بتحذف بالموقع/الترتيب.', key: 'بالقيمة Remove، بالترتيب RemoveAt.' },
+38: { why: 'Items.Clear() بتمسح كل عناصر القائمة مرة واحدة. Count مجرد خاصية للعدد.', key: 'مسح الكل = Clear().' },
+39: { why: 'List<T> موجودة في System.Collections.Generic، وبتحتاج using ليها في أول الملف.', key: 'List<string> = System.Collections.Generic.' },
+40: { why: 'لما SelectedIndex = -1 مفيش عنصر متحدد، فـ SelectedItem بيكون null، ونداء ToString() على null بيرمي NullReferenceException.', key: 'SelectedItem فاضي = NullReferenceException.' }
+};
+
+</script>
+<script>
+/* شرح ومفاتيح تذكّر — الجزء الثاني (41–80) */
+window.EXPLANATIONS_2 = {
+41: { why: 'string.IsNullOrEmpty بترجّع true لو النص null أو نص فاضي "" بس. النص اللي فيه مسافات مش فاضي عندها.', key: 'IsNullOrEmpty = null أو "" بس.' },
+42: { why: 'IsNullOrWhiteSpace أوسع: بترجّع true كمان لو النص كله مسافات أو تبويبات (whitespace) حتى لو مش فاضي.', key: 'مسافات كمان؟ IsNullOrWhiteSpace.' },
+43: { why: 'النصوص في C# غير قابلة للتغيير (immutable)، فـ Trim بترجّع نص جديد بعد القص، ومش بتغيّر الأصل.', key: 'Trim يرجّع نسخة جديدة، الأصل ثابت.' },
+44: { why: 'Length خاصية (Property) بترجّع عدد الحروف، مش دالة، فبتتكتب بدون أقواس: s.Length.', key: 'Length خاصية من غير أقواس.' },
+45: { why: 'Substring(start, length) بتستخرج جزء من النص بداية من start وبعدد حروف length.', key: 'Substring = من فين وكام حرف.' },
+46: { why: 'ErrorProvider بتحط أيقونة خطأ حمرا جنب الكنترول مع Tooltip فيه الرسالة، مش MessageBox.', key: 'أيقونة جنب الكنترول = ErrorProvider.' },
+47: { why: 'لمسح الخطأ بتستخدم SetError(control, "") بنص فاضي، وبكده الأيقونة تختفي.', key: 'امسح الخطأ بنص فاضي: SetError(c, "").' },
+48: { why: 'في MaskedTextBox الرمز 0 معناه رقم إلزامي من 0 لـ9. الرمز 9 رقم اختياري، وL حرف إلزامي.', key: '0 = رقم إلزامي.' },
+49: { why: 'MaskCompleted بترجّع true لما كل الخانات الإلزامية في الـ Mask تكون متملية.', key: 'كل الخانات اتملت = MaskCompleted.' },
+50: { why: 'الـ catch block بيتمشي بالترتيب، فلازم تحط الاستثناءات المحددة الأول وException في الآخر، وإلا الكود اللي بعدها مش هيتنفّذ.', key: 'المحدد الأول، Exception آخر واحد.' },
+51: { why: 'Show() بتفتح الفورم بدون ما تقفل اللي وراها (Modeless)، وShowDialog() بتوقّف التعامل لحد ما تتقفل (Modal).', key: 'Show مرن، ShowDialog بيحجزك.' },
+52: { why: 'Close() بتقفل الفورم وتحرّر موارده (Dispose)، وHide() بتخفيه بس ويفضل موجود في الذاكرة.', key: 'Close بيقفل، Hide بيخفي.' },
+53: { why: 'أوضح طريقة تمرير بيانات وقت الإنشاء هي باراميتر في Constructor الفورم التانية، وبتستقبلها قبل ما تظهر.', key: 'بيانات لفورم جديد = Constructor.' },
+54: { why: 'الـ MenuStrip بتترصّ (Dock) أعلى الفورم افتراضيًا لأنها قائمة رئيسية.', key: 'Menu فوق.' },
+55: { why: 'كتابة شرطة (-) كاسم عنصر في مصمّم MenuStrip بتحوّلها لخط فاصل أفقي.', key: 'شرطة واحدة = فاصل.' },
+56: { why: 'Application.Exit() بتقفل كل الفورمات وتنهي كل الـ message loops وتخرج من التطبيق بشكل نظيف.', key: 'خروج كامل = Application.Exit().' },
+57: { why: 'الـ StatusStrip بتترصّ أسفل الفورم، وبتُستخدم لعرض معلومات حالة زي عدد السجلات أو المستخدم الحالي.', key: 'Status تحت، وبيقول الحالة.' },
+58: { why: 'Spring = true بتخلي العنصر ياخد المساحة الأفقية الفاضية كلها، مفيد لدفع عناصر تانية للناحية التانية.', key: 'Spring = يملأ الفراغ.' },
+59: { why: 'حدث Load بيحصل مرة واحدة قبل ما الفورم تظهر أول مرة، وده المكان المناسب لتهيئة البيانات.', key: 'قبل أول عرض = Load.' },
+60: { why: 'FormClosing بيحصل قبل ما الفورم يتقفل، وبيسمح بإلغاء الإغلاق عن طريق e.Cancel = true. FormClosed بيحصل بعد الإغلاق فمش ممكن يمنعه.', key: 'تمنع الإغلاق؟ FormClosing مش FormClosed.' },
+61: { why: 'DataGridView هي الكنترول المخصص لعرض بيانات جدولية في صفوف وأعمدة.', key: 'جدول بيانات = DataGridView.' },
+62: { why: 'FullRowSelect بتخلي الضغط على أي خلية يحدد الصف كله، وده أوضح للمستخدم.', key: 'تحديد الصف كله = FullRowSelect.' },
+63: { why: 'AllowUserToAddRows = false بتشيل الصف الفاضي اللي تحت آخر سجل واللي بيسمح للمستخدم يضيف صف جديد.', key: 'شيل صف الإضافة الفاضي = AllowUserToAddRows = false.' },
+64: { why: 'Columns.Add("id", "ID") بتضيف عمود جديد بالاسم المفتاحي id والعنوان الظاهر ID.', key: 'عمود جديد = Columns.Add(key, header).' },
+65: { why: 'الترقيم يبدأ من صفر: الصف الأول Rows[0] والعمود التاني Cells[1]، فالمطلوب Rows[0].Cells[1].Value.', key: 'الأول = 0، التاني = 1.' },
+66: { why: 'قيمة الخلية Cell.Value نوعها object، ممكن تكون null، فلازم تتأكد قبل ToString() لتجنب NullReferenceException.', key: 'Value = object، اتأكد من null الأول.' },
+67: { why: 'CurrentRow بترجّع الصف اللي فيه الخلية الحالية، وبترجّع null لو مفيش خلية حالية.', key: 'CurrentRow = الصف الحالي أو null.' },
+68: { why: 'Rows.Clear() بتمسح الصفوف كلها وتسيب الأعمدة، وColumns.Clear() بتمسح الأعمدة كلها وتسيب الصفوف.', key: 'Rows للصفوف، Columns للأعمدة.' },
+69: { why: 'وضع Fill بيوسّع الأعمدة كلها بالتساوي عشان تغطي عرض الجريد بالكامل من غير مساحة فاضية.', key: 'Fill = الأعمدة تملأ العرض.' },
+70: { why: 'الويندوز بيرسم هيدر الجريد بنمط النظام، فلازم EnableHeadersVisualStyles = false عشان ألوان الهيدر المخصّصة تظهر.', key: 'ألوان هيدر مخصّصة؟ اقفل VisualStyles.' },
+71: { why: 'قاعدة البيانات بتخزّن البيانات على القرص، فبتفضل موجودة بعد ما التطبيق يتقفل، عكس متغيرات الذاكرة.', key: 'البيانات تفضل بعد الإغلاق = قاعدة بيانات.' },
+72: { why: 'المفتاح الأساسي (Primary Key) لازم يكون فريد لكل صف ومش مسموح يكون NULL، وبكده يحدد كل سجل بشكل مميز.', key: 'Primary Key = فريد + مش NULL.' },
+73: { why: 'CRUD = Create, Read, Update, Delete، وهي العمليات الأربع الأساسية على أي بيانات.', key: 'CRUD = إنشاء، قراءة، تعديل، حذف.' },
+74: { why: 'النجمة * في SELECT معناها كل الأعمدة، فـ SELECT * FROM Students بترجّع كل الأعمدة لكل الصفوف.', key: '* = كل الأعمدة.' },
+75: { why: 'UPDATE من غير WHERE بيطبّق التعديل على كل صفوف الجدول، وده خطر شائع في الامتحانات والشغل الحقيقي.', key: 'UPDATE بدون WHERE = كل الصفوف.' },
+76: { why: 'DELETE بدون WHERE بيمسح كل الصفوف لكن الجدول نفسه وتصميمه بيفضل موجود. DROP TABLE هو اللي بيمسح الجدول.', key: 'DELETE يمسح الصفوف، DROP يمسح الجدول.' },
+77: { why: 'في LIKE، علامة % بتطابق صفر أو أكتر من حرف، وعلامة _ بتطابق حرف واحد بالظبط.', key: '% كتير، _ واحد.' },
+78: { why: 'ORDER BY من غير ما تحدد الاتجاه بيرتّب تصاعدي (ASC) من الأصغر للأكبر افتراضيًا.', key: 'ORDER BY = تصاعدي افتراضيًا.' },
+79: { why: 'LocalDB نسخة خفيفة من SQL Server بتشتغل مع Visual Studio من غير سيرفر كامل، وملفاتها بامتداد .mdf.', key: 'LocalDB = SQL خفيف + .mdf.' },
+80: { why: 'IDENTITY(1,1) معناها ابدأ من 1 وزوّد 1 مع كل صف جديد، فالـ id بيتولّد تلقائيًا ومش محتاج تدخله.', key: 'IDENTITY(ابدأ، زوّد) = 1,1.' }
+};
+
+</script>
+<script>
+/* ===== OOP2 Quiz — app logic ===== */
+(function () {
+  'use strict';
+
+  var DATA = window.QUESTIONS || [];
+  var EXP = Object.assign({}, window.EXPLANATIONS || {}, window.EXPLANATIONS_2 || {});
+  var LETTERS = ['A', 'B', 'C', 'D'];
+  var STORE_KEY = 'oop2-quiz-v1';
+  var THEME_KEY = 'oop2-theme';
+  var HIST_KEY = 'oop2-history';
+  var WRONG_KEY = 'oop2-wrongs';
+  var EXAM_MS = 60 * 60 * 1000;
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---------- helpers ---------- */
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+  function fmtClock(ms) {
+    var s = Math.max(0, Math.round(ms / 1000));
+    var m = Math.floor(s / 60), sec = s % 60, h = Math.floor(m / 60);
+    if (h > 0) return h + ':' + pad(m % 60) + ':' + pad(sec);
+    return pad(m) + ':' + pad(sec);
+  }
+  function shuffle(a) {
+    var r = a.slice();
+    for (var i = r.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = r[i]; r[i] = r[j]; r[j] = t; }
+    return r;
+  }
+  function byId(id) { for (var i = 0; i < DATA.length; i++) if (DATA[i].id === id) return DATA[i]; return null; }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function readJSON(key, fallback) {
+    try { var v = JSON.parse(localStorage.getItem(key) || 'null'); return v === null ? fallback : v; }
+    catch (e) { return fallback; }
+  }
+  function writeJSON(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+  function toast(msg) {
+    var old = $('.toast'); if (old) old.remove();
+    var el = document.createElement('div');
+    el.className = 'toast'; el.textContent = msg;
+    document.body.appendChild(el);
+    setTimeout(function () { el.style.opacity = '0'; el.style.transition = 'opacity .3s'; }, 1800);
+    setTimeout(function () { el.remove(); }, 2200);
+  }
+
+  /* ---------- settings + persistence ---------- */
+  var settings = { mode: 'practice', shuffleQ: false, shuffleO: false };
+  var state = null;
+  var tickHandle = null;
+  var cardState = { ids: [], idx: 0, flipped: false };
+
+  function saveRun() {
+    if (!state || state.submitted) { localStorage.removeItem(STORE_KEY); return; }
+    writeJSON(STORE_KEY, {
+      ids: state.ids, answers: state.answers, orders: state.orders, flagged: state.flagged,
+      confirmed: state.confirmed || {}, idx: state.idx, mode: state.mode,
+      startedAt: state.startedAt, elapsed: elapsed(), limitMs: state.limitMs
+    });
+  }
+  function loadRun() { return readJSON(STORE_KEY, null); }
+  function clearRun() { localStorage.removeItem(STORE_KEY); }
+
+  function wrongCounts() { return readJSON(WRONG_KEY, {}); }
+  function bumpWrongs(ids) {
+    var w = wrongCounts();
+    ids.forEach(function (id) { w[id] = (w[id] || 0) + 1; });
+    writeJSON(WRONG_KEY, w);
+  }
+  function history() { return readJSON(HIST_KEY, []); }
+  function addHistory(entry) {
+    var h = history();
+    h.unshift(entry);
+    writeJSON(HIST_KEY, h.slice(0, 12));
+  }
+
+  /* ---------- theme ---------- */
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+  }
+  (function initTheme() {
+    var saved = null;
+    try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
+    if (!saved && window.matchMedia) saved = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    applyTheme(saved || 'light');
+  })();
+
+  /* ---------- screens ---------- */
+  function show(id) {
+    $$('.screen').forEach(function (s) { s.classList.toggle('is-active', s.id === id); });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ---------- start screen ---------- */
+  function buildLecturePicker() {
+    var box = $('#lecturePicker');
+    var lecs = [];
+    DATA.forEach(function (q) { if (lecs.indexOf(q.lecture) < 0) lecs.push(q.lecture); });
+    lecs.sort(function (a, b) { return Number(a) - Number(b); });
+    box.innerHTML = '';
+    lecs.forEach(function (l) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'lec'; b.setAttribute('aria-pressed', 'true');
+      b.dataset.lec = l; b.textContent = 'محاضرة ' + l;
+      b.addEventListener('click', function () {
+        b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+        refreshSelection();
+      });
+      box.appendChild(b);
+    });
+  }
+  function selectedLectures() {
+    return $$('#lecturePicker .lec')
+      .filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })
+      .map(function (b) { return b.dataset.lec; });
+  }
+  function refreshSelection() {
+    var lecs = selectedLectures();
+    var n = DATA.filter(function (q) { return lecs.indexOf(q.lecture) >= 0; }).length;
+    $('#selectionCount').textContent = 'المختار: ' + n + ' سؤال من ' + DATA.length;
+    $('#startBtn').disabled = n === 0;
+    $('#startBtn').textContent = 'ابدأ الاختبار (' + n + ' سؤال)';
+    $('#cardsBtn').disabled = n === 0;
+  }
+  function refreshResume() {
+    var saved = loadRun();
+    var card = $('#resumeCard');
+    if (!saved || !saved.ids || !saved.ids.length) { card.hidden = true; return; }
+    var done = Object.keys(saved.answers || {}).filter(function (k) { return saved.answers[k] !== null; }).length;
+    $('#resumeMeta').textContent = 'جاوبت ' + done + ' من ' + saved.ids.length + ' · ' +
+      (saved.mode === 'exam' ? 'وضع الامتحان' : 'وضع التدريب') + ' · الوقت ' + fmtClock(saved.elapsed || 0);
+    card.hidden = false;
+  }
+  function refreshBest() {
+    var best = null;
+    var h = history();
+    h.forEach(function (a) { if (!best || a.pct > best.pct) best = a; });
+    $('#bestScore').textContent = best ? 'أفضل نتيجة: ' + best.pct + '% (' + best.correct + ' من ' + best.total + ')' : '';
+    if (best) $('#bestScore').setAttribute('dir', 'rtl');
+  }
+  function refreshHistory() {
+    var h = history();
+    var card = $('#historyCard'), list = $('#historyList');
+    if (!h.length) { card.hidden = true; return; }
+    card.hidden = false;
+    list.innerHTML = '';
+    h.slice(0, 6).forEach(function (a) {
+      var d = new Date(a.ts);
+      var row = document.createElement('div');
+      row.className = 'hist-row';
+      var dstr = d.getFullYear() + '/' + pad(d.getMonth() + 1) + '/' + pad(d.getDate());
+      row.innerHTML = '<span class="hist-pct">' + a.pct + '%</span>' +
+        '<span class="hist-meta">' + a.correct + '/' + a.total + ' · ' + (a.mode === 'exam' ? 'امتحان' : 'تدريب') + '</span>' +
+        '<span class="hist-date">' + dstr + ' · ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + '</span>';
+      list.appendChild(row);
+    });
+  }
+  function refreshDrill() {
+    var w = wrongCounts();
+    var ids = Object.keys(w).filter(function (k) { return w[k] > 0; });
+    var btn = $('#drillBtn');
+    if (!ids.length) { btn.hidden = true; return; }
+    btn.hidden = false;
+    btn.textContent = 'درّب على أخطائي (' + ids.length + ')';
+  }
+
+  /* ---------- run creation ---------- */
+  function startRun(ids, mode) {
+    var orders = {};
+    ids.forEach(function (id) {
+      var q = byId(id);
+      var base = q.options.map(function (_, i) { return i; });
+      orders[id] = settings.shuffleO ? shuffle(base) : base;
+    });
+    state = {
+      ids: ids, answers: {}, orders: orders, flagged: [], confirmed: {}, idx: 0,
+      mode: mode || settings.mode, startedAt: Date.now(),
+      limitMs: (mode || settings.mode) === 'exam' ? EXAM_MS : 0, submitted: false
+    };
+    ids.forEach(function (id) { state.answers[id] = null; });
+    beginTimer(); saveRun(); show('screen-quiz'); renderQuestion();
+  }
+
+  function elapsed() { return state ? Date.now() - state.startedAt : 0; }
+  function remaining() { return state && state.limitMs ? Math.max(0, state.limitMs - elapsed()) : 0; }
+  function beginTimer() {
+    if (tickHandle) clearInterval(tickHandle);
+    var t = $('#timer');
+    t.classList.remove('is-warn', 'is-danger');
+    function paint() {
+      if (!state || state.submitted) return;
+      var ms = state.limitMs ? remaining() : elapsed();
+      t.textContent = fmtClock(ms);
+      if (state.limitMs) {
+        t.classList.toggle('is-warn', ms <= 10 * 60 * 1000 && ms > 2 * 60 * 1000);
+        t.classList.toggle('is-danger', ms <= 2 * 60 * 1000);
+        if (ms <= 0) submit(true);
+      }
+    }
+    paint();
+    tickHandle = setInterval(paint, 1000);
+  }
+
+  /* ---------- quiz ---------- */
+  function currentQ() { return byId(state.ids[state.idx]); }
+
+  function renderQuestion() {
+    var q = currentQ();
+    var card = $('#qCard');
+    card.style.animation = 'none'; void card.offsetWidth; card.style.animation = '';
+
+    $('#qCounter').textContent = 'سؤال ' + (state.idx + 1) + ' / ' + state.ids.length;
+    $('#qLecture').textContent = q.lectureTitle || ('محاضرة ' + q.lecture);
+    $('#qText').textContent = 'Q' + q.id + '. ' + q.q;
+
+    var answered = state.answers[q.id];
+    var confirmed = !!(state.confirmed && state.confirmed[q.id]);
+    var reveal = state.mode === 'practice' && answered !== null;
+    var box = $('#options');
+    box.innerHTML = '';
+    var order = state.orders[q.id];
+
+    order.forEach(function (origIdx, pos) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.setAttribute('role', 'radio');
+      b.dataset.orig = origIdx;
+      b.setAttribute('aria-checked', answered === origIdx ? 'true' : 'false');
+      var isCorrect = origIdx === q.answer;
+      if (reveal) {
+        b.disabled = true;
+        if (isCorrect) b.classList.add('is-correct');
+        if (answered === origIdx && !isCorrect) b.classList.add('is-wrong');
+      } else if (answered === origIdx) {
+        b.classList.add('is-picked');
+        if (state.mode === 'exam' && confirmed) b.disabled = true;
+      }
+      b.innerHTML = '<span class="opt-key">' + LETTERS[pos] + '</span><span class="opt-text"></span><span class="opt-mark">' +
+        (reveal && isCorrect ? '✓' : (reveal && answered === origIdx ? '✕' : '')) + '</span>';
+      b.querySelector('.opt-text').textContent = q.options[origIdx];
+      b.addEventListener('click', function () { pick(origIdx); });
+      box.appendChild(b);
+    });
+
+    var fb = $('#feedback'), ex = $('#explainBox');
+    if (reveal) {
+      var ok = answered === q.answer;
+      fb.hidden = false;
+      fb.className = 'feedback ' + (ok ? 'ok' : 'bad');
+      $('#feedbackIcon').textContent = ok ? '✓' : '✕';
+      var posOfCorrect = order.indexOf(q.answer);
+      $('#feedbackText').textContent = ok ? 'إجابة صحيحة.' :
+        'الإجابة الصحيحة: ' + LETTERS[posOfCorrect] + ' — ' + q.options[q.answer];
+      var e = EXP[q.id];
+      if (e) {
+        ex.hidden = false;
+        $('#explainWhy').textContent = e.why;
+        $('#explainKey').textContent = e.key;
+      } else { ex.hidden = true; }
+    } else {
+      fb.hidden = true; ex.hidden = true;
+    }
+
+    var flag = $('#flagBtn');
+    var isFlag = state.flagged.indexOf(q.id) >= 0;
+    flag.setAttribute('aria-pressed', isFlag ? 'true' : 'false');
+    flag.querySelector('span').textContent = isFlag ? 'معلّم' : 'علّم';
+
+    var cbtn = $('#confirmAnswer'), cnote = $('#confirmNote');
+    if (state.mode === 'exam' && answered !== null && !confirmed) {
+      cbtn.hidden = false; cnote.hidden = true;
+    } else if (state.mode === 'exam' && confirmed) {
+      cbtn.hidden = true; cnote.hidden = false;
+    } else {
+      cbtn.hidden = true; cnote.hidden = true;
+    }
+
+    $('#prevBtn').disabled = state.idx === 0;
+    var last = state.idx === state.ids.length - 1;
+    var nextBtn = $('#nextBtn');
+    nextBtn.textContent = last ? 'تسليم' : 'التالي';
+    nextBtn.disabled = state.mode === 'practice' ? answered === null : (answered !== null && !confirmed);
+
+    var doneCount = state.ids.filter(function (id) { return state.answers[id] !== null; }).length;
+    $('#progressFill').style.width = Math.round((doneCount / state.ids.length) * 100) + '%';
+    $('#progressBar').setAttribute('aria-valuenow', doneCount);
+    $('#answeredNote').textContent = 'متجاوب: ' + doneCount + ' من ' + state.ids.length;
+    buildPalette();
+  }
+
+  function pick(origIdx) {
+    var q = currentQ();
+    if (state.mode === 'practice' && state.answers[q.id] !== null) return;
+    if (state.mode === 'exam' && state.confirmed && state.confirmed[q.id]) return;
+    state.answers[q.id] = origIdx;
+    saveRun();
+    renderQuestion();
+    if (state.mode === 'practice') {
+      buzz(state.answers[q.id] === q.answer ? 12 : [18, 40, 18]);
+    } else {
+      buzz(8);
+    }
+  }
+  function buzz(pattern) {
+    try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
+  }
+  function confirmAnswer() {
+    var q = currentQ();
+    if (state.answers[q.id] === null) return;
+    state.confirmed[q.id] = true;
+    buzz(10);
+    saveRun();
+    renderQuestion();
+    toast('تم تأكيد إجابتك');
+  }
+  function go(delta) {
+    if (delta > 0 && state.mode === 'exam') {
+      var cur = currentQ();
+      var a0 = state.answers[cur.id];
+      if (a0 !== null && !(state.confirmed && state.confirmed[cur.id])) {
+        toast('أكّد إجابتك الأول');
+        return;
+      }
+    }
+    var next = state.idx + delta;
+    if (next < 0 || next >= state.ids.length) return;
+    state.idx = next; saveRun(); renderQuestion();
+  }
+  function toggleFlag() {
+    var q = currentQ();
+    var i = state.flagged.indexOf(q.id);
+    if (i >= 0) state.flagged.splice(i, 1); else state.flagged.push(q.id);
+    saveRun(); renderQuestion();
+  }
+
+  /* ---------- palette ---------- */
+  function buildPalette() {
+    var grid = $('#paletteGrid');
+    grid.innerHTML = '';
+    state.ids.forEach(function (id, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'pal'; b.textContent = i + 1;
+      if (state.answers[id] !== null) b.classList.add('answered');
+      if (state.flagged.indexOf(id) >= 0) b.classList.add('flagged');
+      if (i === state.idx) b.classList.add('current');
+      b.addEventListener('click', function () { state.idx = i; saveRun(); closePalette(); renderQuestion(); });
+      grid.appendChild(b);
+    });
+  }
+  function openPalette() { $('#paletteDrawer').hidden = false; }
+  function closePalette() { $('#paletteDrawer').hidden = true; }
+
+  /* ---------- confirm ---------- */
+  var confirmCb = null;
+  function askConfirm(title, text, cb) {
+    $('#confirmTitle').textContent = title;
+    $('#confirmText').textContent = text;
+    $('#confirmBox').hidden = false;
+    confirmCb = cb;
+  }
+  function closeConfirm() { $('#confirmBox').hidden = true; confirmCb = null; }
+
+  /* ---------- submit + results ---------- */
+  function submit(auto) {
+    if (!state || state.submitted) return;
+    var answered = state.ids.filter(function (id) { return state.answers[id] !== null; }).length;
+    if (!auto && answered < state.ids.length) {
+      askConfirm('فيه أسئلة لسه', 'جاوبت ' + answered + ' من ' + state.ids.length + '. تسلّم كده؟', finish);
+      return;
+    }
+    finish();
+  }
+
+  function finish() {
+    closeConfirm();
+    if (tickHandle) clearInterval(tickHandle);
+    state.submitted = true;
+    state.elapsed = elapsed();
+    var s = computeStats(state.ids);
+    var wrongIds = state.ids.filter(function (id) { var q = byId(id), a = state.answers[id]; return a !== null && a !== q.answer; });
+    bumpWrongs(wrongIds);
+    addHistory({ ts: Date.now(), mode: state.mode, correct: s.correct, total: s.total, pct: Math.round((s.correct / s.total) * 100) });
+    clearRun();
+    renderResult();
+    show('screen-result');
+  }
+
+  function computeStats(ids) {
+    var correct = 0, wrong = 0, skipped = 0;
+    ids.forEach(function (id) {
+      var q = byId(id), a = state.answers[id];
+      if (a === null || a === undefined) skipped++;
+      else if (a === q.answer) correct++;
+      else wrong++;
+    });
+    return { correct: correct, wrong: wrong, skipped: skipped, total: ids.length };
+  }
+
+  var reviewFilter = 'all';
+
+  function renderResult() {
+    var s = computeStats(state.ids);
+    var pct = Math.round((s.correct / s.total) * 100);
+    $('#scorePct').textContent = pct + '%';
+    $('#scoreFrac').textContent = s.correct + ' / ' + s.total;
+    $('#statCorrect').textContent = s.correct;
+    $('#statWrong').textContent = s.wrong;
+    $('#statSkipped').textContent = s.skipped;
+    $('#statTime').textContent = fmtClock(state.elapsed || 0);
+
+    var verdict = 'محتاج مراجعة تانية — ابدأ بالمحاضرات اللي فيها أخطاء.';
+    if (pct >= 90) verdict = 'ممتاز! جاهز للامتحان.';
+    else if (pct >= 75) verdict = 'كويس جدًا — راجع الأخطاء وهتوصل للدرجة النهائية.';
+    else if (pct >= 50) verdict = 'مقبول — راجع المحاضرات الضعيفة وأعد المحاولة.';
+    $('#verdict').textContent = verdict;
+
+    countUp($('#scorePct'), pct, 900, '%');
+    countUp($('#statCorrect'), s.correct, 700);
+    countUp($('#statWrong'), s.wrong, 700);
+    countUp($('#statSkipped'), s.skipped, 700);
+
+    var ring = $('#ringFg');
+    var C = 2 * Math.PI * 52;
+    ring.style.strokeDasharray = C;
+    ring.style.strokeDashoffset = C;
+    requestAnimationFrame(function () { ring.style.strokeDashoffset = C * (1 - s.correct / s.total); });
+
+    var groups = {};
+    state.ids.forEach(function (id) {
+      var q = byId(id);
+      if (!groups[q.lecture]) groups[q.lecture] = { total: 0, correct: 0, title: q.lectureTitle };
+      groups[q.lecture].total++;
+      if (state.answers[id] === q.answer) groups[q.lecture].correct++;
+    });
+    var bd = $('#lectureBreakdown');
+    bd.innerHTML = '';
+    Object.keys(groups).sort(function (a, b) { return Number(a) - Number(b); }).forEach(function (k) {
+      var g = groups[k];
+      var row = document.createElement('div');
+      row.className = 'bd-row';
+      var p = Math.round((g.correct / g.total) * 100);
+      row.innerHTML = '<span class="bd-name"></span><span class="bd-score">' + g.correct + '/' + g.total + '</span><span class="bd-bar"><span></span></span>';
+      row.querySelector('.bd-name').textContent = g.title;
+      bd.appendChild(row);
+      (function (bar, width) {
+        requestAnimationFrame(function () { requestAnimationFrame(function () { bar.style.width = width + '%'; }); });
+      })(row.querySelector('.bd-bar span'), p);
+    });
+
+    $('#retryWrong').disabled = s.wrong + s.skipped === 0;
+    refreshDrill();
+    renderReview();
+  }
+
+  function countUp(el, target, ms, suffix) {
+    if (!el) return;
+    var start = performance.now();
+    var from = 0;
+    function frame(t) {
+      var k = Math.min(1, (t - start) / ms);
+      var eased = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(from + (target - from) * eased) + (suffix || '');
+      if (k < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function renderReview() {
+    var list = $('#reviewList');
+    list.innerHTML = '';
+    var shown = 0;
+    var w = wrongCounts();
+    state.ids.forEach(function (id) {
+      var q = byId(id), a = state.answers[id];
+      var isWrong = a !== null && a !== q.answer;
+      var isSkip = a === null;
+      var isFlag = state.flagged.indexOf(id) >= 0;
+      if (reviewFilter === 'wrong' && !isWrong) return;
+      if (reviewFilter === 'skipped' && !isSkip) return;
+      if (reviewFilter === 'flagged' && !isFlag) return;
+      shown++;
+
+      var item = document.createElement('div');
+      item.className = 'rev-item';
+      var badge = isSkip ? '<span class="rev-badge skip">متروك</span>' :
+        (isWrong ? '<span class="rev-badge bad">خطأ</span>' : '<span class="rev-badge ok">صحيح</span>');
+      var hard = (w[id] || 0) >= 2 ? '<span class="rev-badge hard">سؤال صعب</span>' : '';
+      var head = '<div class="rev-head"><span class="rev-num">Q' + q.id + '</span>' + badge + hard +
+        '<span class="rev-num" style="margin-inline-start:auto">' + escapeHtml(q.lectureTitle) + '</span></div>';
+      var opts = q.options.map(function (t, i) {
+        var cls = 'rev-opt';
+        if (i === q.answer) cls += ' correct';
+        else if (a === i) cls += ' chosen-wrong';
+        return '<div class="' + cls + '"><b>' + LETTERS[i] + ')</b><span>' + escapeHtml(t) + '</span></div>';
+      }).join('');
+      var e = EXP[q.id];
+      var explain = e ? '<div class="rev-explain"><p><b>ليه صح:</b> ' + escapeHtml(e.why) + '</p><p><b>مفتاح تذكّر:</b> ' + escapeHtml(e.key) + '</p></div>' : '';
+      item.innerHTML = head + '<p class="rev-q">' + escapeHtml(q.q) + '</p><div class="rev-opts">' + opts + '</div>' + explain;
+      list.appendChild(item);
+    });
+    if (!shown) list.innerHTML = '<p class="rev-empty">مفيش أسئلة في التصنيف ده.</p>';
+  }
+
+  /* ---------- share as image ---------- */
+  function shareResult() {
+    var s = computeStats(state.ids);
+    var pct = Math.round((s.correct / s.total) * 100);
+    var W = 1080, H = 1350;
+    var c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    var g = c.getContext('2d');
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+
+    var bg = g.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, dark ? '#0b1220' : '#f7f8ff');
+    bg.addColorStop(1, dark ? '#111a2e' : '#eef2ff');
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
+
+    // card
+    g.fillStyle = dark ? '#141d33' : '#ffffff';
+    roundRect(g, 60, 60, W - 120, H - 120, 44); g.fill();
+
+    g.textAlign = 'center';
+    g.fillStyle = dark ? '#9fb0cc' : '#64748b';
+    g.font = '600 34px Cairo, system-ui, sans-serif';
+    g.fillText('اختبار OOP2 — بنك أسئلة CS311', W / 2, 160);
+
+    // ring
+    var cx = W / 2, cy = 420, r = 150;
+    g.lineWidth = 34; g.lineCap = 'round';
+    g.strokeStyle = dark ? '#22304d' : '#e2e8f0';
+    g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke();
+    var grad = g.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+    grad.addColorStop(0, '#4f46e5'); grad.addColorStop(1, '#0ea5e9');
+    g.strokeStyle = grad;
+    g.beginPath(); g.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (s.correct / s.total)); g.stroke();
+
+    g.fillStyle = dark ? '#e9eefb' : '#0f172a';
+    g.font = '800 96px Inter, system-ui, sans-serif';
+    g.fillText(pct + '%', cx, cy + 20);
+    g.font = '600 32px Inter, system-ui, sans-serif';
+    g.fillStyle = dark ? '#9fb0cc' : '#64748b';
+    g.fillText(s.correct + ' / ' + s.total, cx, cy + 72);
+
+    // stats row
+    var labels = [['صحيح', s.correct, '#16a34a'], ['خطأ', s.wrong, '#dc2626'], ['متروك', s.skipped, '#d97706'], ['الوقت', fmtClock(state.elapsed || 0), '#4f46e5']];
+    var bw = (W - 240) / 4;
+    labels.forEach(function (it, i) {
+      var x = 120 + bw * i + bw / 2;
+      g.fillStyle = it[2];
+      g.font = '800 52px Inter, system-ui, sans-serif';
+      g.fillText(String(it[1]), x, 730);
+      g.fillStyle = dark ? '#9fb0cc' : '#64748b';
+      g.font = '600 28px Cairo, system-ui, sans-serif';
+      g.fillText(it[0], x, 775);
+    });
+
+    // lecture bars
+    var groups = {};
+    state.ids.forEach(function (id) {
+      var q = byId(id);
+      if (!groups[q.lecture]) groups[q.lecture] = { t: 0, c: 0, title: q.lectureTitle };
+      groups[q.lecture].t++;
+      if (state.answers[id] === q.answer) groups[q.lecture].c++;
+    });
+    var keys = Object.keys(groups).sort(function (a, b) { return Number(a) - Number(b); });
+    var y = 860;
+    g.textAlign = 'left';
+    keys.forEach(function (k) {
+      var gg = groups[k];
+      var pr = gg.c / gg.t;
+      g.fillStyle = dark ? '#c7d2e5' : '#334155';
+      g.font = '600 26px Inter, system-ui, sans-serif';
+      g.fillText('Lecture ' + k, 120, y);
+      g.textAlign = 'right';
+      g.fillStyle = dark ? '#9fb0cc' : '#64748b';
+      g.fillText(gg.c + '/' + gg.t, W - 120, y);
+      g.textAlign = 'left';
+      g.fillStyle = dark ? '#22304d' : '#e2e8f0';
+      roundRect(g, 120, y + 16, W - 240, 14, 7); g.fill();
+      g.fillStyle = grad;
+      roundRect(g, 120, y + 16, Math.max(14, (W - 240) * pr), 14, 7); g.fill();
+      y += 62;
+    });
+
+    g.textAlign = 'center';
+    g.fillStyle = dark ? '#7c8cff' : '#4f46e5';
+    g.font = '600 26px Cairo, system-ui, sans-serif';
+    g.fillText('tahaabokaber-sketch.github.io/oop2-quiz', W / 2, H - 90);
+
+    c.toBlob(function (blob) {
+      if (!blob) { toast('مش قادر أعمل الصورة'); return; }
+      var file = null;
+      try { file = new File([blob], 'oop2-result.png', { type: 'image/png' }); } catch (e) {}
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: 'نتيجة اختبار OOP2' }).catch(function () { downloadBlob(blob); });
+      } else {
+        downloadBlob(blob);
+      }
+    }, 'image/png');
+  }
+  function roundRect(g, x, y, w, h, r) {
+    g.beginPath();
+    g.moveTo(x + r, y);
+    g.arcTo(x + w, y, x + w, y + h, r);
+    g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r);
+    g.arcTo(x, y, x + w, y, r);
+    g.closePath();
+  }
+  function downloadBlob(blob) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = 'oop2-result.png';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
+    toast('الصورة اتحمّلت');
+  }
+
+  /* ---------- flashcards ---------- */
+  function openCards() {
+    var lecs = selectedLectures();
+    var ids = DATA.filter(function (q) { return lecs.indexOf(q.lecture) >= 0; }).map(function (q) { return q.id; });
+    if (!ids.length) return;
+    cardState = { ids: ids, idx: 0, flipped: false };
+    renderCard();
+    show('screen-cards');
+  }
+  function renderCard() {
+    var q = byId(cardState.ids[cardState.idx]);
+    $('#cardsCounter').textContent = 'بطاقة ' + (cardState.idx + 1) + ' / ' + cardState.ids.length;
+    $('#cardsProgress').style.width = Math.round(((cardState.idx + 1) / cardState.ids.length) * 100) + '%';
+    $('#cardLecture').textContent = q.lectureTitle;
+    $('#cardQ').textContent = 'Q' + q.id + '. ' + q.q;
+    $('#cardA').textContent = LETTERS[q.answer] + ') ' + q.options[q.answer];
+    var e = EXP[q.id];
+    $('#cardWhy').textContent = e ? e.why : '';
+    $('#cardKey').textContent = e ? 'مفتاح تذكّر: ' + e.key : '';
+    cardState.flipped = false;
+    $('#flipInner').classList.remove('is-flipped');
+    $('#cardPrev').disabled = cardState.idx === 0;
+    $('#cardNext').textContent = cardState.idx === cardState.ids.length - 1 ? 'خلصت' : 'التالي';
+  }
+  function flipCard() {
+    cardState.flipped = !cardState.flipped;
+    $('#flipInner').classList.toggle('is-flipped', cardState.flipped);
+  }
+  function cardGo(d) {
+    var n = cardState.idx + d;
+    if (n < 0) return;
+    if (n >= cardState.ids.length) { toast('خلصت البطاقات'); show('screen-start'); return; }
+    cardState.idx = n;
+    renderCard();
+  }
+
+  /* ---------- events ---------- */
+  function bind() {
+    $('#themeBtn').addEventListener('click', function () {
+      applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+    $$('.mode').forEach(function (m) {
+      m.addEventListener('click', function () {
+        $$('.mode').forEach(function (x) { x.classList.remove('is-selected'); x.setAttribute('aria-checked', 'false'); });
+        m.classList.add('is-selected'); m.setAttribute('aria-checked', 'true');
+        settings.mode = m.dataset.mode;
+      });
+    });
+    $('#shuffleQ').addEventListener('change', function (e) { settings.shuffleQ = e.target.checked; });
+    $('#shuffleO').addEventListener('change', function (e) { settings.shuffleO = e.target.checked; });
+    $('#allLectures').addEventListener('click', function () {
+      $$('#lecturePicker .lec').forEach(function (b) { b.setAttribute('aria-pressed', 'true'); }); refreshSelection();
+    });
+    $('#noLectures').addEventListener('click', function () {
+      $$('#lecturePicker .lec').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); }); refreshSelection();
+    });
+    $('#startBtn').addEventListener('click', function () {
+      var lecs = selectedLectures();
+      var ids = DATA.filter(function (q) { return lecs.indexOf(q.lecture) >= 0; }).map(function (q) { return q.id; });
+      if (!ids.length) return;
+      if (settings.shuffleQ) ids = shuffle(ids);
+      startRun(ids, settings.mode);
+    });
+    $('#cardsBtn').addEventListener('click', openCards);
+    $('#drillBtn').addEventListener('click', function () { startDrill(); });
+
+    $('#resumeBtn').addEventListener('click', function () {
+      var saved = loadRun();
+      if (!saved) { refreshResume(); return; }
+      state = {
+        ids: saved.ids, answers: saved.answers || {}, orders: saved.orders || {}, flagged: saved.flagged || [],
+        confirmed: saved.confirmed || {},
+        idx: saved.idx || 0, mode: saved.mode || 'practice',
+        startedAt: Date.now() - (saved.elapsed || 0), limitMs: saved.limitMs || 0, submitted: false
+      };
+      beginTimer(); show('screen-quiz'); renderQuestion();
+      toast('كمّلت من سؤال ' + (state.idx + 1));
+    });
+    $('#discardBtn').addEventListener('click', function () { clearRun(); refreshResume(); toast('اتمسحت المحاولة السابقة'); });
+
+    $('#nextBtn').addEventListener('click', function () {
+      if (state.idx === state.ids.length - 1) { submit(false); return; }
+      go(1);
+    });
+    $('#prevBtn').addEventListener('click', function () { go(-1); });
+    $('#flagBtn').addEventListener('click', toggleFlag);
+    $('#confirmAnswer').addEventListener('click', confirmAnswer);
+
+    (function swipe() {
+      var el = $('#qCard'), x0 = null, y0 = null;
+      el.addEventListener('touchstart', function (e) {
+        if (!e.touches || e.touches.length !== 1) return;
+        x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+      }, { passive: true });
+      el.addEventListener('touchend', function (e) {
+        if (x0 === null) return;
+        var t = (e.changedTouches && e.changedTouches[0]) || null;
+        if (!t) { x0 = null; return; }
+        var dx = t.clientX - x0, dy = t.clientY - y0;
+        x0 = null;
+        if (Math.abs(dx) < 60 || Math.abs(dy) > 60) return;
+        if (dx < 0) { if (!$('#nextBtn').disabled) $('#nextBtn').click(); }
+        else { if (!$('#prevBtn').disabled) $('#prevBtn').click(); }
+      }, { passive: true });
+    })();
+
+    $('#paletteBtn').addEventListener('click', openPalette);
+    $('#closePalette').addEventListener('click', closePalette);
+    $('#paletteDrawer').addEventListener('click', function (e) { if (e.target.id === 'paletteDrawer') closePalette(); });
+    $('#finishBtn').addEventListener('click', function () { closePalette(); submit(false); });
+    $('#exitBtn').addEventListener('click', function () {
+      askConfirm('تخرج من الاختبار؟', 'تقدمك محفوظ وتقدر تكمّل بعدين.', function () {
+        saveRun(); closeConfirm(); refreshResume(); show('screen-start');
+      });
+    });
+    $('#confirmNo').addEventListener('click', closeConfirm);
+    $('#confirmYes').addEventListener('click', function () { if (confirmCb) confirmCb(); });
+    $('#confirmBox').addEventListener('click', function (e) { if (e.target.id === 'confirmBox') closeConfirm(); });
+
+    $('#retryWrong').addEventListener('click', function () {
+      var ids = state.ids.filter(function (id) { var q = byId(id), a = state.answers[id]; return a === null || a !== q.answer; });
+      if (ids.length) startRun(ids, 'practice');
+    });
+    $('#retryAll').addEventListener('click', function () {
+      var ids = state.ids.slice();
+      if (settings.shuffleQ) ids = shuffle(ids);
+      startRun(ids, state.mode);
+    });
+    $('#homeBtn').addEventListener('click', function () { refreshResume(); refreshBest(); refreshHistory(); refreshDrill(); show('screen-start'); });
+    $('#shareBtn').addEventListener('click', shareResult);
+    $('#drillBtn2').addEventListener('click', function () { startDrill(); });
+    $('#clearHistory').addEventListener('click', function () {
+      writeJSON(HIST_KEY, []); writeJSON(WRONG_KEY, {});
+      refreshHistory(); refreshBest(); refreshDrill(); toast('اتمسح السجل');
+    });
+
+    $('#cardsBack').addEventListener('click', function () { show('screen-start'); });
+    $('#flipCard').addEventListener('click', flipCard);
+    $('#flipCard').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flipCard(); } });
+    $('#cardNext').addEventListener('click', function () { cardGo(1); });
+    $('#cardPrev').addEventListener('click', function () { cardGo(-1); });
+    $('#cardsShuffle').addEventListener('click', function () {
+      cardState.ids = shuffle(cardState.ids); cardState.idx = 0; renderCard(); toast('اتخلطت البطاقات');
+    });
+
+    $$('#reviewFilters .filter').forEach(function (f) {
+      f.addEventListener('click', function () {
+        $$('#reviewFilters .filter').forEach(function (x) { x.classList.remove('is-active'); });
+        f.classList.add('is-active');
+        reviewFilter = f.dataset.filter;
+        renderReview();
+      });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if ($('#screen-cards').classList.contains('is-active')) {
+        if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flipCard(); }
+        else if (e.key === 'ArrowLeft') { cardGo(-1); }
+        else if (e.key === 'ArrowRight') { cardGo(1); }
+        else if (e.key === 'Escape') { show('screen-start'); }
+        return;
+      }
+      if (!state || state.submitted || !$('#screen-quiz').classList.contains('is-active')) return;
+      if (e.key >= '1' && e.key <= '4') {
+        var pos = Number(e.key) - 1;
+        var q = currentQ();
+        var order = state.orders[q.id];
+        if (pos < order.length) { pick(order[pos]); e.preventDefault(); }
+      } else if (e.key === 'Enter') {
+        if (!$('#nextBtn').disabled) { $('#nextBtn').click(); e.preventDefault(); }
+      } else if (e.key === 'ArrowLeft') { go(-1); }
+      else if (e.key === 'ArrowRight') { go(1); }
+      else if (e.key.toLowerCase() === 'f') { toggleFlag(); }
+      else if (e.key === 'Escape') { closePalette(); closeConfirm(); }
+    });
+
+    window.addEventListener('beforeunload', function () { if (state && !state.submitted) saveRun(); });
+  }
+
+  function startDrill() {
+    var w = wrongCounts();
+    var ids = Object.keys(w).filter(function (k) { return w[k] > 0; })
+      .sort(function (a, b) { return w[b] - w[a]; })
+      .map(Number);
+    if (!ids.length) { toast('مفيش أخطاء مسجّلة لسه'); return; }
+    startRun(shuffle(ids).slice(0, Math.min(ids.length, 30)), 'practice');
+  }
+
+  /* ---------- init ---------- */
+  buildLecturePicker();
+  refreshSelection();
+  refreshResume();
+  refreshBest();
+  refreshHistory();
+  refreshDrill();
+  bind();
+})();
+
+</script>
+</body>
+</html>
