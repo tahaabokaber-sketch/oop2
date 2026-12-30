@@ -559,12 +559,12 @@ html[data-palette="ember"][data-theme="dark"]{
 
         <h2 class="card-title mt">إعدادات</h2>
         <label class="switch">
-          <input type="checkbox" id="shuffleQ" />
+          <input type="checkbox" id="shuffleQ" checked />
           <span class="switch-ui" aria-hidden="true"></span>
           <span class="switch-label">خلط ترتيب الأسئلة</span>
         </label>
         <label class="switch">
-          <input type="checkbox" id="shuffleO" />
+          <input type="checkbox" id="shuffleO" checked />
           <span class="switch-ui" aria-hidden="true"></span>
           <span class="switch-label">خلط ترتيب الاختيارات</span>
         </label>
@@ -1944,6 +1944,24 @@ window.EXPLANATIONS_2 = {
     for (var i = r.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = r[i]; r[i] = r[j]; r[j] = t; }
     return r;
   }
+  function antiShuffle(arr) {
+    var last = readJSON(LAST_Q, []);
+    var lastKey = Array.isArray(last) ? last.join(',') : '';
+    var r = shuffle(arr);
+    for (var i = 0; i < 8 && arr.length > 1 && r.join(',') === lastKey; i++) r = shuffle(arr);
+    writeJSON(LAST_Q, r);
+    return r;
+  }
+  function antiShuffleOpts(id, base) {
+    var store = readJSON(LAST_O, {});
+    var prev = store[id];
+    var r = shuffle(base);
+    var prevKey = Array.isArray(prev) ? prev.join(',') : '';
+    for (var i = 0; i < 8 && r.join(',') === prevKey; i++) r = shuffle(base);
+    store[id] = r;
+    writeJSON(LAST_O, store);
+    return r;
+  }
   function byId(id) { for (var i = 0; i < DATA.length; i++) if (DATA[i].id === id) return DATA[i]; return null; }
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -1965,7 +1983,8 @@ window.EXPLANATIONS_2 = {
   }
 
   /* ---------- settings + persistence ---------- */
-  var settings = { mode: 'practice', shuffleQ: false, shuffleO: false };
+  var settings = { mode: 'practice', shuffleQ: true, shuffleO: true };
+  var LAST_Q = 'oop2-lastorder', LAST_O = 'oop2-lastopts';
   var state = null;
   var tickHandle = null;
   var cardState = { ids: [], idx: 0, flipped: false };
@@ -2087,11 +2106,12 @@ window.EXPLANATIONS_2 = {
 
   /* ---------- run creation ---------- */
   function startRun(ids, mode) {
+    if (settings.shuffleQ) ids = antiShuffle(ids);
     var orders = {};
     ids.forEach(function (id) {
       var q = byId(id);
       var base = q.options.map(function (_, i) { return i; });
-      orders[id] = settings.shuffleO ? shuffle(base) : base;
+      orders[id] = settings.shuffleO ? antiShuffleOpts(id, base) : base;
     });
     state = {
       ids: ids, answers: {}, orders: orders, flagged: [], confirmed: {}, idx: 0,
@@ -2377,7 +2397,7 @@ window.EXPLANATIONS_2 = {
     var start = performance.now();
     var from = 0;
     function frame(t) {
-      var k = Math.min(1, (t - start) / ms);
+      var k = Math.max(0, Math.min(1, (t - start) / ms));
       var eased = 1 - Math.pow(1 - k, 3);
       el.textContent = Math.round(from + (target - from) * eased) + (suffix || '');
       if (k < 1) requestAnimationFrame(frame);
@@ -2597,7 +2617,6 @@ window.EXPLANATIONS_2 = {
       var lecs = selectedLectures();
       var ids = DATA.filter(function (q) { return lecs.indexOf(q.lecture) >= 0; }).map(function (q) { return q.id; });
       if (!ids.length) return;
-      if (settings.shuffleQ) ids = shuffle(ids);
       startRun(ids, settings.mode);
     });
     $('#cardsBtn').addEventListener('click', openCards);
@@ -2661,9 +2680,7 @@ window.EXPLANATIONS_2 = {
       if (ids.length) startRun(ids, 'practice');
     });
     $('#retryAll').addEventListener('click', function () {
-      var ids = state.ids.slice();
-      if (settings.shuffleQ) ids = shuffle(ids);
-      startRun(ids, state.mode);
+      startRun(state.ids.slice(), state.mode);
     });
     $('#homeBtn').addEventListener('click', function () { refreshResume(); refreshBest(); refreshHistory(); refreshDrill(); show('screen-start'); });
     $('#shareBtn').addEventListener('click', shareResult);
